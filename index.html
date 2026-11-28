@@ -19,7 +19,16 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Literata",Geo
 .wrap{max-width:1240px;margin:0 auto}
 h1{font:400 clamp(44px,7vw,76px)/1 "Neucha",cursive;margin:0 0 14px;text-wrap:balance}
 h2{font:400 30px/1.1 "Neucha",cursive;margin:0 0 12px}
-.lead{max-width:68ch;color:var(--mute);margin:0}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(24px,4vw,56px);align-items:start;margin-top:8px}
+@media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}.intro figure{order:-1;max-width:240px}}
+.scene{font:21px/1.4 "Neucha",cursive;max-width:40ch}
+.scene p{margin:0 0 14px}
+.how{margin-top:26px;max-width:62ch}
+.how h2{margin-bottom:10px}
+.how ol li{margin:0 0 10px}
+.intro figure{margin:0}
+.intro img{display:block;width:100%;height:auto;aspect-ratio:9/14;object-fit:cover;object-position:50% 30%;border:1px solid var(--line)}
+.intro figcaption{font:18px "Neucha",cursive;color:var(--mute);margin-top:8px}
 .fig{position:relative;height:clamp(360px,62vh,640px);border:1px solid var(--line);background:#0c1113}
 .fig canvas{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:none;cursor:none}
 .ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
@@ -53,7 +62,29 @@ ol{padding-left:1.2em;margin:0}ol li{margin:0 0 8px}
 <body>
 <header class="band"><div class="wrap">
   <h1>Соляная машина</h1>
-  <p class="lead">Одна и та же соль на одном тротуаре — три мира. Город видит чистое покрытие, лапка — боль, ботинок — белые разводы. Кликайте или ведите по полю, чтобы сделать шаг.</p>
+  <div class="intro">
+    <div>
+      <div class="scene">
+        <p>Каждое утро мы с Трикки смотрим из окна, как дворники посыпают дорожки. Проезжают машины, и снова сыплют. Даже когда снега нет, всё равно сыплют.</p>
+        <p>Потом выходим. Я ему говорю: туда не пойдём. А ему туда надо, там кустик, его надо понюхать. Идёт. И через пару шагов начинает поджимать то одну лапку, то другую. Смотрит жалобно. Поджимает, ставит, снова поджимает.</p>
+        <p>Порой я беру его на руки и переношу. Из пострадавшей среды, так сказать.</p>
+        <p>Для города эта дорожка безопасная. Трикки по ней больно. На моих ботинках от неё белые разводы. Дорожка одна, а миров у неё несколько.</p>
+      </div>
+      <section class="how">
+        <h2>Как смотреть</h2>
+        <ol>
+          <li>Нажмите на поле или ведите по нему: вы ставите лапку Трикки на тротуар. Красные подушечки болят, поджатые он больше не ставит.</li>
+          <li>Переключите «Город» и «Ботинок»: тот же тротуар глазами городской службы и моих ботинок.</li>
+          <li>Нажмите «Собака идёт сама» и подождите минуту: через несколько проходов Трикки уходит на снег, хотя этому его никто не учил.</li>
+          <li>Под полем журнал: на каждый шаг город, лапка и ботинок пишут по фразе, и они не совпадают.</li>
+        </ol>
+      </section>
+    </div>
+    <figure>
+      <img src="trikki.webp" width="720" height="1280" alt="Трикки, чёрно-рыжий пёс в зелёной попоне, стоит на снегу в лесу">
+      <figcaption>Трикки. Снег он любит больше тротуара.</figcaption>
+    </figure>
+  </div>
 </div></header>
 
 <main class="band" style="padding-top:0"><div class="wrap">
