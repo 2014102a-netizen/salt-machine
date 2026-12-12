@@ -119,6 +119,7 @@ a{color:#e2c47d;text-underline-offset:.2em}
       <button id="l-paw" data-lens="paw" aria-pressed="true">Лапка</button>
       <button id="l-boot" data-lens="boot" aria-pressed="false">Ботинок</button>
     </div>
+    <button id="step-sound" aria-pressed="false">Звук шагов</button>
     <select id="policy" aria-label="Политика посыпки">
       <option value="cheap">Посыпка: дёшево</option>
       <option value="strong">Посыпка: эффективно</option>
@@ -130,6 +131,7 @@ a{color:#e2c47d;text-underline-offset:.2em}
     <button id="reset">Сброс</button>
     <button id="resume" class="resume" hidden>Продолжить ход времени</button>
   </div>
+  <span class="hint" id="sound-status" role="status"></span>
   <div class="stats" id="stats"></div>
   <p class="hint">1–3 переключают оптику, A запускает собаку, S посыпает, W вытирает лапы, R сбрасывает сцену. Enter на поле делает шаг в центре.</p>
 
@@ -206,6 +208,7 @@ a{color:#e2c47d;text-underline-offset:.2em}
 </div></footer>
 
 <script src="vendor/p5.min.js"></script>
+<script src="sound.js"></script>
 <script>
 {
 const T={
@@ -295,6 +298,8 @@ function step(x,y,ang,who){
   let dom=null,dv=0;for(const k in by)if(by[k]>dv){dv=by[k];dom=k}
   const contact={by,dom,total,puddle,stuckNew,newly,hot,who,up,outN:ps.filter(p=>p.out).length};
   publishPacket(contact,ps);
+  const audible=who==='hand'||(!paused&&x>=0&&x<=W);
+  if(audible)stepSound.play(contact,lens,y<pTop()||y>pBot());
   return contact;
 }
 
