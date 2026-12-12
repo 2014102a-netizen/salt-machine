@@ -72,6 +72,47 @@ a{color:#e2c47d;text-underline-offset:.2em}
 .field-heading p{margin:0 0 10px}
 .resume{border-color:var(--brass)}
 @media(prefers-reduced-motion:reduce){.fig canvas{cursor:crosshair}}
+.intro{margin-top:32px;grid-template-columns:1.55fr 1fr;align-items:start}
+.scene{font-size:clamp(20px,1.8vw,25px);max-width:54ch}
+.intro figure{width:min(100%,382px);justify-self:end}
+.intro img{aspect-ratio:4/5}
+.listen{display:flex;align-items:center;gap:22px;border-top:1px solid var(--line);margin-top:28px;padding-top:22px;font-size:15px;max-width:62ch}
+.listen h2{margin-bottom:6px}
+.listen p{margin:0 0 8px}
+.listen video{width:154px;height:auto;flex:none;background:var(--panel);aspect-ratio:4/5}
+.field-heading{justify-content:space-between;align-items:center;margin-bottom:12px}
+.field-heading h2{margin:0}
+.sample-toggle{display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer}
+input{accent-color:var(--brass)}
+input[type=checkbox]{width:18px;height:18px}
+button:hover,select:hover{border-color:var(--brass)}
+.field-guide,.pass,.key{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}
+.field-guide{margin:12px 0;font-size:15px}
+.field-guide p{margin:0;flex:1 1 36ch;max-width:80ch}
+#voice-inset{position:absolute;z-index:1;right:12px;top:12px;width:clamp(92px,12vw,140px);pointer-events:none;background:#11171a;border:1px solid #e8c680;color:var(--ink);font:13px/1.5 system-ui;text-align:center;padding-bottom:4px}
+#voice-inset video{width:100%;height:auto;display:block;margin-bottom:3px}
+#memory h2{font-size:clamp(32px,4vw,48px)}
+.wide{max-width:82ch}
+.key{margin:22px 0 10px;font:15px system-ui}
+.key strong{display:flex;align-items:center;gap:8px;font-weight:500}
+.key strong:before{content:"";width:32px;border-top:3px solid #ed815e}
+.key strong+strong:before{border-top:3px dashed #aecad8}
+#route-seed{margin-left:auto;color:var(--mute)}
+#routes-map{display:block;width:100%;height:auto}
+.pass{margin-top:16px}
+.pass input{flex:1;min-width:110px;cursor:pointer;height:36px}
+#route-score{font-size:clamp(19px,2vw,25px)}
+summary{cursor:pointer;color:#e2c47d}
+#memory details{margin-top:20px}
+@media(max-width:760px){
+.intro{grid-template-columns:1fr;gap:18px}
+.intro figure{justify-self:start;display:flex;gap:14px;align-items:end;max-width:100%}
+.intro img{width:40%;max-width:185px}
+.listen{gap:14px;font-size:14px}
+.listen video{width:35%}
+#route-seed{margin-left:0}
+.field-guide p{flex-basis:100%}
+}
 </style>
 </head>
 <body>
@@ -79,7 +120,8 @@ a{color:#e2c47d;text-underline-offset:.2em}
   <h1>Соляная машина</h1>
   <nav class="jump" aria-label="Материалы проекта">
     <a href="#machine">Открыть машину</a>
-    <a href="#experiment">Сравнить два режима</a>
+    <a href="#memory">Куда уходит Трикки</a>
+    <a href="#experiment">Опыт с дозатором</a>
     <a href="defense.html">Показ для защиты</a>
   </nav>
   <div class="intro">
@@ -90,18 +132,17 @@ a{color:#e2c47d;text-underline-offset:.2em}
         <p>Порой я беру его на руки и переношу — из пострадавшей среды, так сказать.</p>
         <p>Для города эта дорожка безопасная, Трикки по ней больно, а на моих ботинках от неё белые разводы — дорожка одна, а миров у неё несколько.</p>
       </div>
-      <section class="how">
-        <h2>Как смотреть</h2>
-        <ol>
-          <li>Нажмите на поле или ведите по нему: вы ставите лапку Трикки на тротуар. Красные подушечки болят, поджатые он больше не ставит.</li>
-          <li>Переключите «Город» и «Ботинок»: тот же тротуар глазами городской службы и моих ботинок.</li>
-          <li>Запустите собаку, чтобы увидеть, как память о предыдущих контактах меняет маршрут.</li>
-          <li>Под полем журнал: на каждый шаг город, лапка и ботинок пишут по фразе, и они не совпадают.</li>
-        </ol>
-      </section>
+      <div class="listen">
+        <video id="postcard" width="416" height="520" playsinline controls preload="none" poster="trikki-poster.jpg" src="trikki-voice.mp4" aria-label="Трикки воет в прихожей"></video>
+        <div>
+          <h2>Голос Трикки</h2>
+          <p>В прихожей он вот так поёт. В машине я связал его голос с тем моментом, когда лапка поджимается целиком.</p>
+          <a href="https://youtube.com/shorts/kIwqf9mqgmI" target="_blank" rel="noopener">Вся запись на YouTube</a>
+        </div>
+      </div>
     </div>
     <figure>
-      <img src="trikki.webp" width="720" height="1280" alt="Трикки, чёрно-рыжий пёс в зелёной попоне, стоит на снегу в лесу">
+      <img src="trikki.webp" width="720" height="1280" alt="Трикки в зелёной попоне стоит на снегу">
       <figcaption>Трикки. Снег он любит больше тротуара.</figcaption>
     </figure>
   </div>
@@ -110,9 +151,11 @@ a{color:#e2c47d;text-underline-offset:.2em}
 <main class="band" style="padding-top:0" id="machine"><div class="wrap">
   <div class="field-heading">
     <h2>Тротуар</h2>
-    <p class="hint">Латунная метка отмечает образец хлорида кальция.</p>
+    <label class="sample-toggle"><input type="checkbox" id="show-sample" checked> Следить за образцом CaCl₂</label>
   </div>
-  <div class="fig" id="stage" tabindex="0" role="group" aria-label="Поле тротуара. Enter делает шаг в центре."></div>
+  <div class="fig" id="stage" tabindex="0" role="group" aria-label="Поле тротуара. Enter делает шаг в центре.">
+    <div id="voice-inset" hidden><video id="howl" playsinline preload="auto" src="trikki-voice.mp4" poster="trikki-poster.jpg"></video><span>Голос Трикки</span></div>
+  </div>
   <div class="ctrl">
     <div class="seg" role="group" aria-label="Оптика">
       <button id="l-city" data-lens="city" aria-pressed="false">Город</button>
@@ -131,10 +174,30 @@ a{color:#e2c47d;text-underline-offset:.2em}
     <button id="reset">Сброс</button>
     <button id="resume" class="resume" hidden>Продолжить ход времени</button>
   </div>
+  <div class="field-guide">
+    <p>Включите «Звук шагов» и проведите по дорожке. В оптике «Ботинок» слышен хруст подошвы. В «Лапке» три поджатые подушечки вызывают голос Трикки. Кнопка опыта включает звук и запускает контрольный шаг.</p>
+    <button id="voice-demo">Показать порог боли</button>
+  </div>
   <span class="hint" id="sound-status" role="status"></span>
   <div class="stats" id="stats"></div>
   <p class="hint">1–3 переключают оптику, A запускает собаку, S посыпает, W вытирает лапы, R сбрасывает сцену. Enter на поле делает шаг в центре.</p>
 
+  <section class="bench" id="memory" aria-labelledby="route-title">
+    <h2 id="route-title">Кто решил уйти на снег?</h2>
+    <p class="wide">Я дважды запускаю собаку на одинаковой дорожке. В одном прогоне она помнит, где было больно, в другом каждый раз выбирает шаг с чистого листа. Передвиньте ползунок с первого прохода на седьмой и сравните следы.</p>
+    <div class="key"><strong>С памятью</strong><strong>Без памяти</strong><span id="route-seed"></span></div>
+    <canvas id="routes-map" width="2112" height="720" role="img" aria-label="Две траектории на тротуаре. Светлые полосы по краям обозначают снег." aria-describedby="route-score"></canvas>
+    <div class="pass">
+      <label for="route-pass">Проход <output id="route-number" for="route-pass"></output></label>
+      <input id="route-pass" type="range" min="1" max="7" value="7" step="1">
+    </div>
+    <p id="route-score" aria-live="polite"></p>
+    <div class="ctrl"><button id="next-seed">Другая раскладка</button><button id="first-seed">Вернуть исходную</button></div>
+    <details><summary>Как собака выбирает шаг</summary>
+      <p class="wide">Из семи направлений машина выбирает самое дешёвое. За снег она добавляет 0,35, за поворот — ещё немного. Случайная добавка к прямому шагу меньше 0,30, поэтому без памяти выгоднее оставаться на тротуаре. Когда на дороге накапливаются воспоминания о контактах, шаг в снег может стать дешевле.</p>
+      <p class="wide">Оба прогона используют одно начальное поле и одинаковую последовательность случайных поправок к движению. Карта показывает 24 положения лапки за проход, включая шаги с поднятой лапкой. Время ухода и сторону машина вычисляет заново для каждой раскладки.</p>
+    </details>
+  </section>
   <section class="bench" id="experiment" aria-labelledby="experiment-title">
     <h2 id="experiment-title">Кто назначает следующую посыпку</h2>
     <div class="grid">
@@ -172,7 +235,7 @@ a{color:#e2c47d;text-underline-offset:.2em}
         </ol>
         <p class="terminal" id="sample">Образец готовится.</p>
         <button id="advance">Промотать 10 секунд</button>
-        <p>При контакте гранула начинает растворяться быстрее. Остаток лужи виден в оптике «Ботинок». Время, концентрация и боль заданы условными величинами.</p>
+        <p>При контакте гранула растворяется быстрее. Скобки на поле отмечают один образец. Остаток лужи виден в оптике «Ботинок». Время, концентрация и боль заданы условными величинами.</p>
         <p class="hint">Промотка ставит ход времени на паузу после десяти модельных секунд.</p>
       </div>
     </div>
@@ -189,8 +252,8 @@ a{color:#e2c47d;text-underline-offset:.2em}
         <li>Каждые 25 модельных секунд контроллер рассматривает новую порцию выбранной смеси.</li>
         <li>Гранулы растворяются с разной скоростью и оставляют лужи-кашу; крошка не растворяется.</li>
         <li>Шаг — это контакт пяти подушечек с гранулами и лужами. Боль = острота + химия + тепло.</li>
-        <li>Подушечка с болью выше порога поджимается и перестаёт касаться земли. Три поджатых — лапка поднята.</li>
-        <li>Гранула может застрять между подушечек и жечь на каждом шаге, пока лапы не вытрут.</li>
+        <li>Подушечка с болью выше порога поджимается и перестаёт касаться земли. Три поджатые подушечки поднимают всю лапку.</li>
+        <li>Гранула может застрять между подушечками. Она выпадает во время ходьбы или при очистке лап.</li>
         <li>Собака на автопилоте помнит, где было больно, и выбирает шаги с меньшей ожидаемой болью.</li>
         <li>Три оптики показывают одно поле. В режиме «Ботинок» шаг посетителя добавляет отдельный показатель загрязнения подошвы.</li>
       </ol>
@@ -208,428 +271,10 @@ a{color:#e2c47d;text-underline-offset:.2em}
 </div></footer>
 
 <script src="vendor/p5.min.js"></script>
-<script src="sound.js"></script>
-<script>
-{
-const T={
-  nacl:{name:'техническая соль',sharp:.9,chem:.5,heat:0,rate:.0006,col:[236,233,226],shape:'crystal',r:3},
-  cacl2:{name:'хлорид кальция',sharp:.25,chem:1,heat:.8,rate:.0016,col:[247,236,206],shape:'pellet',r:3.2},
-  mgcl2:{name:'хлорид магния',sharp:.2,chem:.45,heat:.4,rate:.0012,col:[214,226,238],shape:'flake',r:3},
-  grit:{name:'гранитная крошка',sharp:.7,chem:0,heat:0,rate:0,col:[128,124,132],shape:'stone',r:3.6},
-  urea:{name:'карбамид',sharp:.1,chem:.12,heat:0,rate:.0014,col:[250,250,255],shape:'bead',r:2.6}
-};
-const POL={cheap:{nacl:.55,grit:.35,cacl2:.1},strong:{cacl2:.55,nacl:.3,mgcl2:.15},gentle:{urea:.5,mgcl2:.3,grit:.2}};
-const PADS=[
-  {n:'первый палец',loc:'первым пальцем',x:-27,y:-16,r:10},
-  {n:'второй палец',loc:'вторым пальцем',x:-10,y:-31,r:10},
-  {n:'третий палец',loc:'третьим пальцем',x:10,y:-31,r:10},
-  {n:'четвёртый палец',loc:'четвёртым пальцем',x:27,y:-16,r:10},
-  {n:'мякиш',loc:'мякишем',x:0,y:12,r:20}];
-const NUM=['ни на чём','одной','двух','трёх','четырёх'];
-const OUT_ON=2.2,OUT_OFF=.8;
-const TICKS_PER_SECOND=60, SALT_INTERVAL=25*TICKS_PER_SECOND, DOSE=60;
-let W=800,H=480,cnv,lens='paw',policy='cheap',auto=false;
-let grains=[],puddles=[],stains=[],prints=[],specks=[],pads=[],dogPads=[],mem=new Map();
-let dog,stats,lastStep=null,logs=[],dissolved=0,lastSpawn=0;
-let ticks=0,partialTick=0,paused=false,random=Math.random;
-let sample,pendingPacket,lastPacket,lastDecision,packetNumber,control='schedule';
-const pick=a=>a[Math.floor(Math.random()*a.length)];
-const pTop=()=>H*.3,pBot=()=>H*.7;
-const $=id=>document.getElementById(id);
-
-function rType(){const w=POL[policy];let r=random(),acc=0;for(const k in w){acc+=w[k];if(r<=acc)return k}return Object.keys(w)[0]}
-function spawn(n,onPath=true){
-  const before=grains.length;
-  for(let i=0;i<n&&grains.length<900;i++){
-    const t=rType();let y;
-    if(onPath)y=pTop()+random()*(pBot()-pTop());
-    else y=random()<.5?pTop()-random()*H*.12:pBot()+random()*H*.12;
-    grains.push({x:random()*W,y,t,dis:0,a:random()*6.28,r:T[t].r*(.8+random()*.5)});
-  }
-  return grains.length-before;
-}
-function resetWorld(){
-  grains=[];puddles=[];stains=[];prints=[];mem=new Map();logs=[];dissolved=0;
-  pads=PADS.map(()=>({pain:0,out:false,stuck:0}));dogPads=PADS.map(()=>({pain:0,out:false,stuck:0}));
-  stats={steps:0,stain:0};dog={x:-40,y:H/2,t:0,pass:1};
-  ticks=0;partialTick=0;lastSpawn=0;lastStep=null;
-  pendingPacket=null;lastPacket=null;lastDecision=null;packetNumber=0;
-  spawn(260);spawn(40,false);
-  const grain={x:W*.73,y:H*.57,t:'cacl2',dis:0,a:0,r:T.cacl2.r};
-  grains.push(grain);
-  sample={phase:'grain',object:grain};
-  specks=Array.from({length:500},()=>({x:random(),y:random(),s:random()*1.6+.4}));
-  renderLog();
-  renderController();
-  renderSample();
-  hud();
-}
-
-function lifted(ps=pads){return ps.filter(p=>p.out).length>=3}
-function step(x,y,ang,who){
-  const ps=who==='dog'?dogPads:pads;
-  const c=Math.cos(ang),s=Math.sin(ang),up=lifted(ps);
-  let total=0,by={},puddle=0,stuckNew=0,hot=-1,hotV=0;
-  const before=ps.map(p=>p.out);
-  PADS.forEach((P,i)=>{
-    const pd=ps[i];let add=0;
-    if(!pd.out&&!up){
-      const px=x+P.x*c-P.y*s,py=y+P.x*s+P.y*c;
-      for(const g of grains){
-        if(Math.abs(g.x-px)>P.r+6||Math.abs(g.y-py)>P.r+6)continue;
-        if(Math.hypot(g.x-px,g.y-py)<P.r+g.r){
-          const t=T[g.t],v=(1-g.dis*.7)*(t.sharp*.7+t.chem*.6+t.heat*.6);
-          add+=v;by[g.t]=(by[g.t]||0)+v;g.dis=Math.min(.99,g.dis+.15);
-          if(g.t!=='urea'&&random()<.08){pd.stuck++;stuckNew++}
-        }
-      }
-      for(const q of puddles){if(Math.hypot(q.x-px,q.y-py)<q.r+P.r*.5){const v=q.conc*T[q.t].chem;add+=v*.5;puddle+=v}}
-    }
-    add+=pd.stuck*.25;
-    if(pd.stuck&&random()<.1)pd.stuck--;
-    pd.pain=pd.pain*.8+add;total+=add;
-    if(add>hotV){hotV=add;hot=i}
-  });
-  ps.forEach(p=>{if(!p.out&&p.pain>OUT_ON)p.out=true;else if(p.out&&p.pain<OUT_OFF)p.out=false});
-  const newly=ps.map((p,i)=>p.out&&!before[i]?PADS[i].n:null).filter(Boolean);
-  if(puddle>0&&who==='hand'&&lens==='boot')stats.stain=Math.min(100,stats.stain+puddle*4);
-  stats.steps++;
-  prints.push({x,y,a:ang,pain:total,born:frameCount,who});if(prints.length>160)prints.shift();
-  let dom=null,dv=0;for(const k in by)if(by[k]>dv){dv=by[k];dom=k}
-  const contact={by,dom,total,puddle,stuckNew,newly,hot,who,up,outN:ps.filter(p=>p.out).length};
-  publishPacket(contact,ps);
-  const audible=who==='hand'||(!paused&&x>=0&&x<=W);
-  if(audible)stepSound.play(contact,lens,y<pTop()||y>pBot());
-  return contact;
-}
-
-function publishPacket(contact,body){
-  const mask=body.map(p=>p.out?'1':'0').join('');
-  const wire=`PAW/1|${++packetNumber}|${contact.who}|${mask}`;
-  const reading=readPacket(wire);
-  lastPacket={...reading,wire};
-  if(!pendingPacket||reading.outN>=pendingPacket.outN)pendingPacket=lastPacket;
-  renderController();
-}
-
-function readPacket(wire){
-  const [,seq,source,mask]=wire.match(/^PAW\/1\|(\d+)\|(dog|hand)\|([01]{5})$/);
-  return {seq:Number(seq),source,outN:mask.split('1').length-1};
-}
-
-function serviceCycle(){
-  const reading=pendingPacket;
-  const hold=control==='feedback'&&reading?.outN>=3;
-  lastDecision={control,read:reading?.seq ?? null,outN:reading?.outN ?? 0,hold,added:hold?0:spawn(DOSE)};
-  pendingPacket=null;
-  lastSpawn=ticks;
-  renderController();
-  renderSample();
-  return lastDecision;
-}
-
-function renderController(){
-  $('packet').textContent=lastPacket
-    ? `${lastPacket.wire} → ${lastPacket.outN} из 5`
-    : 'PAW/1 · ожидает шага';
-  const decision=lastDecision
-    ? `Цикл ${lastDecision.read===null?'без пакета':`прочитал #${lastDecision.read}`}. ${lastDecision.hold?'Доза удержана.':`Добавлено гранул: ${lastDecision.added}.`}`
-    : 'Следующая посыпка ожидает цикла.';
-  const queue=pendingPacket?` В очереди #${pendingPacket.seq}, поджато ${pendingPacket.outN}.`:'';
-  $('decision').textContent=decision+queue;
-}
-
-function renderSample(){
-  const {phase,object}=sample;
-  const descriptions={
-    grain:`Гранула · растворено ${Math.min(99,Math.floor(object.dis*100))}%`,
-    puddle:`Лужа · концентрация ${Math.ceil(object.conc*100)}% от начальной`,
-    stain:'Белый след · виден в оптике «Ботинок»'
-  };
-  for(const name of Object.keys(descriptions)){
-    const node=$('phase-'+name);
-    if(name===phase)node.setAttribute('aria-current','step');
-    else node.removeAttribute('aria-current');
-  }
-  if($('sample').textContent!==descriptions[phase])$('sample').textContent=descriptions[phase];
-}
-
-function setPaused(value){
-  paused=value;
-  $('resume').hidden=!value;
-}
-
-function resetInteractive(){
-  random=Math.random;
-  setPaused(false);
-  resetWorld();
-}
-
-function runTrial(mode){
-  $('control').value=control=mode;
-  $('policy').value=policy='cheap';
-  if(auto)toggleAuto();
-  setLens('paw');
-  setPaused(true);
-  let seed=120426;
-  random=()=>{
-    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
-    return seed/4294967296;
-  };
-  resetWorld();
-  const x=W*.45,y=H*.55;
-  grains=grains.filter(grain=>grain===sample.object||Math.hypot(grain.x-x,grain.y-y)>65);
-  for(const pad of PADS.slice(0,3)){
-    for(const offset of [-2,0,2]){
-      grains.push({x:x+pad.x+offset,y:y+pad.y,t:'cacl2',dis:0,a:0,r:T.cacl2.r});
-    }
-  }
-  handStep(x,y);
-  const result=serviceCycle();
-  $('trial-'+mode+'-pads').textContent=result.outN;
-  $('trial-'+mode+'-dose').textContent=result.added;
-  hud();
-}
-
-function cityV(e){
-  if(e.who==='dog'&&e.total>1.2&&Math.random()<.6)return pick(['Прохожий с собакой. Нарушений нет.','Собака хромает. Причина не установлена.','Животное сошло с тротуара на газон.']);
-  if(e.dom)return pick([`Участок обработан. На покрытии — ${T[e.dom].name}.`,'Обработка участка отмечена.','Покрытие принято после посыпки.']);
-  return pick(['Участок требует обработки.','Наледь не выявлена.','Снег на газоне. Вывоз по графику.']);
-}
-const PAW={nacl:['колется между пальцами.','острое под {p}.','камень, который тает.'],cacl2:['жжёт под {p}.','горячо в мокром.','под {p} печёт, хотя кругом снег.'],mgcl2:['щиплет, но терпимо.','липко под {p}.'],grit:['камешек под {p}.','твёрдое, острое, не тает.'],urea:['почти ничего.','чуть липнет.']};
-function pawV(e){
-  if(e.up)return `лапка поджата. иду на ${NUM[3]}.`;
-  const out=[];
-  if(e.dom)out.push(pick(PAW[e.dom]).replace('{p}',PADS[Math.max(0,e.hot)].loc));
-  else if(e.puddle<=.3)out.push(pick(['мягко.','снег. просто снег.','холодно и хорошо.']));
-  if(e.puddle>.3)out.push('мокрая каша щиплет.');
-  if(e.stuckNew)out.push('что-то застряло между подушечек.');
-  e.newly.forEach(n=>out.push(n+' поджат.'));
-  if(e.outN>=3)out.push(`дальше иду на ${NUM[3]}.`);
-  return out.join(' ');
-}
-function bootV(e){
-  if(e.puddle>.2)return pick(['белая кайма на носке.','разводы поднялись выше шва.','кожа стянулась у сгиба.']);
-  if(e.dom)return pick(['хруст под подошвой.','соль забилась в протектор.','скрип.']);
-  return pick(['сухо.','чистый шаг.']);
-}
-function logEv(e){logs.unshift({c:cityV(e),p:pawV(e),b:bootV(e),w:e.who});if(logs.length>7)logs.pop();renderLog()}
-function renderLog(){
-  const ul=$('log');ul.textContent='';
-  if(!logs.length){const li=document.createElement('li');li.textContent='Сделайте шаг по полю.';ul.append(li);return}
-  for(const l of logs){
-    const li=document.createElement('li');
-    [['Город','c',l.c],['Лапка','p',l.p],['Ботинок','b',l.b]].forEach(([k,cl,t])=>{
-      const d=document.createElement('div'),a=document.createElement('span'),b=document.createElement('span');
-      a.className='k';a.textContent=k+(l.w==='dog'&&k==='Лапка'?' ·с':'');b.className=cl;b.textContent=t;d.append(a,b);li.append(d)});
-    ul.append(li);
-  }
-}
-
-function dogTick(){
-  if(!auto)return;
-  dog.t++;if(dog.t%14)return;
-  const nx=dog.x+44;let best=dog.y,bs=1e9;
-  for(const dy of [-72,-48,-24,0,24,48,72]){
-    const ny=Math.min(H-24,Math.max(24,dog.y+dy));
-    const cx=Math.floor(nx/24),cy=Math.floor(ny/24);let m=0;
-    for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)m=Math.max(m,(mem.get(cx+i+','+(cy+j))||0)*(i||j?.6:1));
-    const off=(ny<pTop()||ny>pBot())?.35:0;
-    const sc=m+off+Math.abs(dy)*.002+random()*.3;
-    if(sc<bs){bs=sc;best=ny}
-  }
-  dog.x=nx;dog.y=best;
-  const e=step(dog.x,dog.y,Math.PI/2,'dog');
-  const k=Math.floor(dog.x/24)+','+Math.floor(dog.y/24);
-  mem.set(k,(mem.get(k)||0)*.5+e.total);
-  if(e.newly.length||e.up||stats.steps%6===0)logEv(e);
-  if(dog.x>W+40){dog.x=-40;dog.y=H/2;dog.pass++;for(const [k,v] of mem)mem.set(k,v*.9)}
-}
-
-function world(){
-  ticks++;
-  if(ticks-lastSpawn>=SALT_INTERVAL)serviceCycle();
-  for(let i=grains.length-1;i>=0;i--){
-    const g=grains[i],t=T[g.t];if(!t.rate)continue;
-    g.dis+=t.rate;
-    if(g.dis>=1){
-      grains.splice(i,1);dissolved++;
-      const puddle={x:g.x,y:g.y,r:4,conc:1,t:g.t};
-      puddles.push(puddle);
-      if(sample.object===g)sample={phase:'puddle',object:puddle};
-    }
-  }
-  for(let i=puddles.length-1;i>=0;i--){
-    const q=puddles[i];q.r+=(22-q.r)*.02;q.conc-=.0012;
-    if(q.conc<=0){
-      puddles.splice(i,1);
-      const stain={x:q.x,y:q.y,r:q.r};
-      stains.push(stain);
-      if(sample.object===q)sample={phase:'stain',object:stain};
-      if(stains.length>400)stains.splice(stains[0]===sample.object?1:0,1);
-    }
-  }
-  for(const p of pads.concat(dogPads)){p.pain*=.997;if(p.out&&p.pain<OUT_OFF)p.out=false}
-}
-
-function advanceTicks(count){
-  for(let i=0;i<count;i++){
-    world();
-    dogTick();
-  }
-}
-
-function painCol(v){const k=Math.min(1,v/OUT_ON);return lerpColor(color(58,69,75),color(208,69,58),k)}
-function drawGrain(g,scale){
-  const t=T[g.t],a=255*(1-g.dis),r=g.r*scale;
-  if(lens==='paw'&&t.heat){noStroke();fill(199,162,78,70*t.heat*(1-g.dis));circle(g.x,g.y,r*6)}
-  push();translate(g.x,g.y);rotate(g.a);noStroke();fill(t.col[0],t.col[1],t.col[2],a);
-  if(t.shape==='crystal'){beginShape();for(let k=0;k<6;k++){const rr=k%2?r*.45:r*1.25;vertex(cos(k*1.047)*rr,sin(k*1.047)*rr)}endShape(CLOSE)}
-  else if(t.shape==='flake')ellipse(0,0,r*2.4,r*.8);
-  else if(t.shape==='stone'){beginShape();for(let k=0;k<5;k++){const rr=r*(.8+((k*37)%5)/10);vertex(cos(k*1.256)*rr,sin(k*1.256)*rr)}endShape(CLOSE)}
-  else circle(0,0,r*2);
-  pop();
-}
-function drawPaw(x,y,ang,sc,live,pads){
-  push();translate(x,y);rotate(ang);scale(sc);
-  noStroke();fill(230,226,216,live?18:10);ellipse(0,-6,96,92);
-  PADS.forEach((P,i)=>{
-    const pd=pads[i],out=pd.out||lifted(pads);
-    const k=out?.55:1,px=P.x*(out?.7:1),py=P.y*(out?.7:1)+(out?4:0);
-    fill(painCol(pd.pain));stroke(out?color(199,162,78):color(230,226,216,90));strokeWeight(1.5/sc);
-    if(out)drawingContext.setLineDash([4,3]);
-    ellipse(px,py,P.r*2*k,P.r*2.2*k);drawingContext.setLineDash([]);
-    if(pd.stuck){noStroke();fill(236,233,226);for(let s=0;s<Math.min(pd.stuck,4);s++)circle(px-4+s*3,py+P.r*.6*k,3)}
-  });
-  pop();
-}
-function drawBoot(x,y){
-  push();translate(x,y);noFill();stroke(199,162,78);strokeWeight(2);
-  rect(-20,-46,40,62,18);rect(-17,22,34,26,8);
-  stroke(232,236,239,40+stats.stain*2);strokeWeight(3);line(-20,16-stats.stain*.3,20,16-stats.stain*.3);
-  pop();
-}
-
-window.setup=function(){
-  const st=$('stage');W=st.clientWidth;H=st.clientHeight;
-  cnv=createCanvas(W,H);cnv.parent(st);pixelDensity(Math.min(2,displayDensity()));
-  cnv.elt.setAttribute('aria-hidden','true');
-  resetWorld();
-  $('types').textContent='';
-  for(const k in T){const t=T[k],tr=document.createElement('tr');
-    [t.name,t.sharp,t.chem,t.heat,t.rate?Math.round(1/t.rate/60)+' с':'нет'].forEach((v,i)=>{const td=document.createElement('td');td.textContent=String(v);if(i)td.className='n';tr.append(td)});
-    $('types').append(tr)}
-};
-window.windowResized=function(){
-  const st=$('stage'),nw=st.clientWidth,nh=st.clientHeight;if(!nw||!nh)return;
-  const sx=nw/W,sy=nh/H;
-  for(const arr of [grains,puddles,stains,prints])for(const o of arr){o.x*=sx;o.y*=sy}
-  if(lastStep){lastStep.x*=sx;lastStep.y*=sy}
-  const scaledMemory=new Map();
-  for(const [cell,value] of mem){
-    const [x,y]=cell.split(',').map(Number);
-    const scaled=`${Math.floor((x+.5)*sx)},${Math.floor((y+.5)*sy)}`;
-    scaledMemory.set(scaled,Math.max(value,scaledMemory.get(scaled)||0));
-  }
-  mem=scaledMemory;
-  dog.x*=sx;dog.y*=sy;W=nw;H=nh;resizeCanvas(W,H);
-};
-window.draw=function(){
-  if(!paused){
-    partialTick+=Math.min(deltaTime,250)*TICKS_PER_SECOND/1000;
-    const count=Math.floor(partialTick);
-    advanceTicks(count);
-    partialTick-=count;
-  }
-  const pt=pTop(),pb=pBot();
-  if(lens==='city'){background(232,236,239);noStroke();fill(141,150,155);rect(0,pt,W,pb-pt)}
-  else if(lens==='paw'){background(17,23,26);noStroke();fill(26,34,38);rect(0,pt,W,pb-pt);fill(230,226,216,22);for(const s of specks)if(s.y*H<pt||s.y*H>pb)circle(s.x*W,s.y*H,s.s)}
-  else{background(46,42,39);noStroke();fill(62,57,53);rect(0,pt,W,pb-pt)}
-  // лужи и разводы
-  for(const q of puddles){
-    if(lens==='city'){noStroke();fill(120,128,133,40*q.conc);circle(q.x,q.y,q.r*2)}
-    else if(lens==='paw'){noStroke();fill(199,120,70,55*q.conc*T[q.t].chem+8);circle(q.x,q.y,q.r*2)}
-    else{noFill();stroke(240,240,236,180*q.conc);strokeWeight(1.5);circle(q.x,q.y,q.r*2)}
-  }
-  if(lens==='boot'){noFill();stroke(240,240,236,70);strokeWeight(1);for(const s of stains)circle(s.x,s.y,s.r*2)}
-  // следы
-  for(const p of prints){
-    const age=frameCount-p.born,a=Math.max(0,1-age/900);if(!a)continue;
-    push();translate(p.x,p.y);rotate(p.a);noStroke();
-    if(lens==='paw'){const c=painCol(p.pain/2.5);c.setAlpha(140*a);fill(c)}
-    else if(lens==='city')fill(110,118,122,60*a);else fill(240,240,236,50*a);
-    if(lens==='boot'&&p.who==='hand')rect(-12,-24,24,34,10);
-    else for(const P of PADS)circle(P.x*.5,P.y*.5,P.r*.9);
-    pop();
-  }
-  // гранулы
-  for(const g of grains){
-    if(lens==='city'){noStroke();fill(170,176,180,200*(1-g.dis));circle(g.x,g.y,1.6)}
-    else if(lens==='paw')drawGrain(g,1.8);
-    else{noStroke();fill(240,240,236,160*(1-g.dis));circle(g.x,g.y,2.2)}
-  }
-  const {x,y,r}=sample.object;
-  noFill();stroke(lens==='city'?color(110,72,27):color(214,176,87));strokeWeight(1.5);
-  circle(x,y,Math.max(26,r*2+8));
-  if(auto)drawPaw(dog.x,dog.y,Math.PI/2,lens==='paw'?.8:.5,false,dogPads);
-  // курсор-тело
-  const inside=mouseX>=0&&mouseX<=W&&mouseY>=0&&mouseY<=H;
-  const cursor=inside?{x:mouseX,y:mouseY}:lastStep;
-  if(cursor){
-    if(lens==='paw')drawPaw(cursor.x,cursor.y,0,1,true,pads);
-    else if(lens==='boot')drawBoot(cursor.x,cursor.y);
-    else{noFill();stroke(17,23,26);strokeWeight(1);circle(cursor.x,cursor.y,26);line(cursor.x-18,cursor.y,cursor.x+18,cursor.y);line(cursor.x,cursor.y-18,cursor.x,cursor.y+18)}
-  }
-  if(frameCount%10===0&&!paused){hud();renderSample()}
-};
-function hud(){
-  const pain=pads.reduce((s,p)=>s+p.pain,0),out=pads.filter(p=>p.out).length,stuck=pads.reduce((s,p)=>s+p.stuck,0);
-  const items=[['время',Math.floor(ticks/TICKS_PER_SECOND)+' с'],['шагов',stats.steps],['боль лапки',pain.toFixed(1)],['поджато',out+' из 5'],['застряло',stuck],['лежит гранул',grains.length],['растворилось',dissolved],['разводы',Math.round(stats.stain)+'%']];
-  if(auto)items.push(['проход собаки',dog.pass],['боль собаки',dogPads.reduce((s,p)=>s+p.pain,0).toFixed(1)]);
-  const el=$('stats');el.textContent='';
-  for(const [k,v] of items){const s=document.createElement('span');s.append(k+': ');const b=document.createElement('b');b.textContent=String(v);s.append(b);el.append(s)}
-}
-function inside(){return mouseX>=0&&mouseX<=W&&mouseY>=0&&mouseY<=H}
-function handStep(x=mouseX,y=mouseY){const e=step(x,y,0,'hand');lastStep={x,y};logEv(e);hud();renderSample()}
-window.mousePressed=function(event){if(event.target===cnv?.elt&&inside()){handStep();return false}};
-window.mouseDragged=function(event){if(event.target===cnv?.elt&&inside()){if(!lastStep||dist(mouseX,mouseY,lastStep.x,lastStep.y)>40)handStep();return false}};
-
-function setLens(l){lens=l;document.querySelectorAll('[data-lens]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lens===l)))}
-function toggleAuto(){auto=!auto;$('auto').setAttribute('aria-pressed',String(auto));if(auto){dog.x=-40;dog.y=H/2}hud()}
-function addSalt(){spawn(80);hud()}
-function wipe(){
-  pads.concat(dogPads).forEach(p=>{p.stuck=0;p.pain*=.3;p.out=false});
-  logs.unshift({c:'Запись о посыпке без изменений.',p:'тёплая тряпка. отпустило.',b:'ботинки оставлены у двери.',w:'hand'});
-  logs=logs.slice(0,7);renderLog();hud();
-}
-document.querySelectorAll('[data-lens]').forEach(b=>b.addEventListener('click',()=>setLens(b.dataset.lens)));
-$('policy').addEventListener('change',e=>{policy=e.target.value});
-$('control').addEventListener('change',e=>{control=e.target.value});
-$('auto').addEventListener('click',toggleAuto);
-$('salt').addEventListener('click',addSalt);
-$('wipe').addEventListener('click',wipe);
-$('reset').addEventListener('click',resetInteractive);
-$('resume').addEventListener('click',()=>{random=Math.random;setPaused(false)});
-$('trial-schedule').addEventListener('click',()=>runTrial('schedule'));
-$('trial-feedback').addEventListener('click',()=>runTrial('feedback'));
-$('advance').addEventListener('click',()=>{
-  setPaused(true);
-  advanceTicks(10*TICKS_PER_SECOND);
-  hud();
-  renderSample();
-});
-$('stage').addEventListener('keydown',event=>{
-  if(event.key==='Enter'||event.key===' '){event.preventDefault();handStep(W/2,H/2)}
-});
-window.__state=()=>({lens,auto,policy,control,ticks,paused,W,H,pTop:pTop(),pBot:pBot(),dog:{...dog},pads:pads.map(p=>({...p})),dogPads:dogPads.map(p=>({...p})),grains:grains.length,puddles:puddles.length,stains:stains.length,dissolved,stats:{...stats},sample:sample?.phase,packet:lastPacket,decision:lastDecision,dogPrints:prints.filter(p=>p.who==='dog').map(p=>({x:Math.round(p.x),y:Math.round(p.y),pain:+p.pain.toFixed(2)}))});
-window.keyPressed=function(){
-  if(!sample||document.activeElement?.matches('button,select,a'))return;
-  const k=(key||'').toLowerCase();
-  if(k==='1')setLens('city');else if(k==='2')setLens('paw');else if(k==='3')setLens('boot');
-  else if(k==='a'||k==='ф')toggleAuto();else if(k==='s'||k==='ы')addSalt();
-  else if(k==='w'||k==='ц')wipe();else if(k==='r'||k==='к')resetInteractive();
-};
-}
-</script>
+<script src="sound.js?v=3"></script>
+<script src="machine.js"></script>
+<script src="tracks.js"></script>
+<script src="sketch.js"></script>
+<script src="routes.js"></script>
 </body>
 </html>
