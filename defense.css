@@ -1,0 +1,135 @@
+@import url("vendor/defense-fonts.css");
+:root {
+  --bg:#11171a;
+  --ink:#f3efe3;
+  --muted:#b9c5c6;
+  --gold:#e5c27b;
+  --line:#485255;
+  --book:"Brygada 1918", Georgia, serif;
+  --hand:Neucha, cursive;
+  --mono:"SFMono-Regular", Consolas, monospace;
+  --pad:clamp(20px,5vw,94px);
+}
+* { box-sizing:border-box }
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:clamp(18px,1.65vw,27px)/1.32 Arial,sans-serif;
+}
+body.enhanced { display:flex; flex-direction:column; min-height:100svh }
+.wrap { width:min(100%,1650px); margin:auto; padding-inline:var(--pad) }
+.top,.bottom,nav,.running { display:flex; align-items:center; justify-content:space-between; gap:1.5em }
+.top,.bottom,.running,.eyebrow,.note,summary {
+  color:var(--muted);
+  font:clamp(13px,1.08vw,17px)/1.45 var(--mono);
+}
+.top,.bottom { padding-block:14px; margin-block:0; flex-wrap:wrap }
+.top { border-bottom:1px solid var(--line) }
+.bottom { border-top:1px solid var(--line) }
+nav { flex-wrap:wrap; gap:.9em }
+a,summary { color:inherit; text-underline-offset:.2em; text-decoration-thickness:1px }
+a:hover,summary:hover,button:enabled:hover { color:var(--gold) }
+button,summary { cursor:pointer }
+button { font:500 22px var(--book); padding:6px; border:none; background:none; color:var(--ink) }
+button:disabled { opacity:.4; cursor:default }
+main { counter-reset:folio }
+.slide {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:clamp(13px,2.4vh,30px);
+  padding-block:3vh;
+  counter-increment:folio;
+  scroll-margin-top:180px;
+}
+.slide[hidden],[hidden],.running { display:none }
+h1,h2,p,figure,details { margin:0 }
+h1,h2,strong { font:500 clamp(43px,min(5.1vw,8.4vh),88px)/1.05 var(--book); letter-spacing:-.03em; text-wrap:balance }
+h1 { font-size:clamp(75px,min(9.4vw,16vh),163px); line-height:.97; margin-left:-.04em }
+.eyebrow { color:var(--gold); letter-spacing:.06em; text-transform:uppercase }
+.lead { font:500 clamp(23px,min(2.32vw,3.8vh),40px)/1.26 var(--book); max-width:59ch; text-wrap:pretty }
+.hand,figcaption { font:400 clamp(23px,2.15vw,36px)/1.2 var(--hand); color:var(--gold) }
+.live-link { color:var(--gold); width:fit-content; font-size:.88em }
+details { width:fit-content; max-width:75ch }
+summary { color:var(--muted); font-size:max(15px,1.05vw) }
+details p { padding:1em 0; color:var(--muted); font-size:.93em }
+.scene { display:grid; grid-template-columns:1.55fr 1fr; align-items:center; gap:6vw }
+.scene>div:first-child { display:grid; gap:3vh }
+.scene figure { justify-self:center }
+.scene img { display:block; width:auto; max-width:100%; height:min(64vh,47vw); object-fit:contain; margin:auto }
+.scene figcaption { margin-top:.4em; text-align:center; font-size:clamp(20px,1.7vw,32px) }
+.voice img { height:min(57vh,40vw) }
+.strip,.metrics { display:flex; gap:1.6vw; margin-block:1.3vh }
+.strip figure { flex:1 }
+.strip img { width:100%; display:block; aspect-ratio:1.6; margin-bottom:1.8vh }
+.strip p { color:var(--muted); margin-top:.3em }
+.strip strong { font-size:clamp(28px,2.8vw,48px) }
+code { display:block; font:clamp(26px,min(7.5vw,14vh),120px)/1.3 var(--mono); letter-spacing:-.06em; margin:3vh 0 }
+code b { font-weight:400; color:var(--gold) }
+.metrics p { flex:1; border-top:1px solid var(--line); padding-block:1.6vh; color:var(--muted) }
+.metrics strong { display:block; font-size:min(15vw,23vh); color:var(--gold); font-variant-numeric:lining-nums }
+.evidence img { width:100%; height:auto; display:block }
+.evidence figure { display:grid; grid-template-columns:2.55fr 1fr; gap:3vw; align-items:center }
+.evidence figcaption { font-size:clamp(25px,2.6vw,45px) }
+.evidence figcaption span { display:block; color:var(--ink); margin-top:.7em }
+.ledger { width:100%; border-collapse:collapse; text-align:left }
+.ledger th,.ledger td { padding:.74em .85em .74em 0; vertical-align:top; border-bottom:1px solid var(--line) }
+.ledger td:last-child { padding-right:0 }
+.ledger thead th { font:400 1.15em var(--hand); color:var(--gold) }
+.ledger tbody th { width:24%; font:500 1.2em var(--book) }
+.ledger td:nth-child(2) { width:32%; color:var(--muted) }
+.reflection { gap:2.9vh }
+.reflection h2 { font-size:clamp(46px,min(6vw,10vh),104px) }
+.reflection .hand { font-size:clamp(30px,min(3.2vw,5.6vh),57px); max-width:46ch }
+.reflection .lead { max-width:55ch }
+@media screen and (max-width:800px) {
+  .slide { gap:18px; padding-block:28px }
+  .top,.bottom { gap:9px; font-size:13px }
+  .top nav { column-gap:16px; row-gap:6px }
+  h1 { font-size:17vw }
+  h2 { font-size:clamp(36px,8vw,53px) }
+  .scene,.evidence figure { grid-template-columns:1fr }
+  .scene img { height:40vh }
+  .strip { flex-direction:column; gap:20px }
+  .strip figure { display:grid; grid-template-columns:40% 1fr; align-items:center; gap:0 12px }
+  .strip img { grid-row:1/3; margin:0 }
+  .strip strong { font-size:25px }
+  .strip p { font-size:16px }
+  .evidence img { min-width:0 }
+  .ledger,.ledger tbody,.ledger tr,.ledger th,.ledger td { display:block }
+  .ledger thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .ledger tbody th,.ledger td:nth-child(2) { width:auto }
+  .ledger tbody th,.ledger td { padding:.25em 0; border:0 }
+  .ledger tbody th { margin-top:.55em; border-top:1px solid var(--line); color:var(--gold) }
+  .ledger td::before { display:block; content:attr(data-label); font:400 1.1em var(--hand); color:var(--gold) }
+  .bottom { background:var(--bg); position:sticky; bottom:0; padding-block:6px }
+  button { font-size:18px }
+  .bottom nav { gap:6px }
+  code { font-size:8.6vw }
+}
+@page { size:1280px 720px; margin:0 }
+@media print {
+  * { print-color-adjust:exact; -webkit-print-color-adjust:exact }
+  body.enhanced { display:block }
+  .wrap { padding:0 }
+  .top,.bottom,details,.live-link { display:none }
+  .slide,.slide[hidden] {
+    display:flex;
+    width:1280px; height:720px;
+    background:var(--bg);
+    padding:48px 76px 76px;
+    break-after:page; break-inside:avoid;
+  }
+  .slide:last-child { break-after:auto }
+  .slide.scene { display:grid }
+  .running { display:flex; position:absolute; bottom:26px; left:76px; right:76px; padding-top:11px; border-top:1px solid var(--line) }
+  .running::after { content:counter(folio,decimal-leading-zero) }
+  .scene img { height:490px }
+  .voice img { height:416px }
+  .slide { gap:24px }
+  .slide.scene { gap:76px }
+  .lead { font-size:30px }
+  .reflection { gap:30px }
+}

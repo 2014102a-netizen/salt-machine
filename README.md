@@ -2,7 +2,9 @@
 
 Генеративная система на p5.js для четырёх встреч лаборатории ксеноархитектур DH-центра ИТМО. В финальной версии лапка отправляет сигнал дозатору, а один контакт можно повторить с двумя правилами посыпки.
 
-[Интерактивная машина](https://2014102a-netizen.github.io/salt-machine/) · [Восемь слайдов для защиты](https://2014102a-netizen.github.io/salt-machine/defense.html) · [PDF](defense.pdf) · [Четыре задания и манифест](PROCESS.md) · [Текст для зина](ZINE.md)
+[Интерактивная машина](https://2014102a-netizen.github.io/salt-machine/) · [Девять слайдов для защиты](https://2014102a-netizen.github.io/salt-machine/defense.html) · [PDF](defense.pdf) · [Четыре задания и манифест](PROCESS.md) · [Текст для зина](ZINE.md)
+
+На [седьмом слайде](https://2014102a-netizen.github.io/salt-machine/defense.html#models) я сопоставляю свой запрос с решениями Claude и двух версий Codex. [Девятый слайд](https://2014102a-netizen.github.io/salt-machine/defense.html#reflection) возвращает к кусту из первого рассказа. Слайды листаются стрелками. Под каждым можно открыть реплику для выступления.
 
 ## Опыт для защиты
 
@@ -44,7 +46,7 @@ Claude предложил правила первой версии. Цена с�
 
 ## Запуск
 
-- Локально откройте `index.html` для машины и `defense.html` для показа. Библиотека p5.js 1.9.4 лежит в `vendor/`, поэтому интерактив запускается без интернета. Шрифты подхватываются из Google Fonts при доступной сети. [Исходники p5.js 1.9.4](https://github.com/processing/p5.js/tree/v1.9.4) · [Лицензия](vendor/p5.LICENSE.txt)
+- Локально откройте `index.html` для машины и `defense.html` для показа. Библиотека p5.js 1.9.4 лежит в `vendor/`, поэтому интерактив запускается без интернета. Главная страница при доступной сети использует Google Fonts. Для презентации шрифты [Brygada 1918](vendor/brygada1918.OFL.txt) и [Neucha](vendor/neucha.OFL.txt) с лицензиями лежат в `vendor/`. Кадры в `plates/` сняты с поля симуляции. [Исходники p5.js 1.9.4](https://github.com/processing/p5.js/tree/v1.9.4) · [Лицензия](vendor/p5.LICENSE.txt)
 - [Открыть на GitHub Pages](https://2014102a-netizen.github.io/salt-machine/)
 
 Клик или протяжка по полю делает шаг. Клавиши `1 2 3` переключают оптику, `A` включает собаку, `S` посыпает, `W` вытирает лапы, `R` сбрасывает сцену. Enter на поле делает шаг в центре.

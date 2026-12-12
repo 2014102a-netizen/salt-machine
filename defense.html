@@ -4,70 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Соляная машина — показ для защиты</title>
-<style>
-:root{color-scheme:dark;--bg:#11171a;--ink:#eeece3;--dim:#b3bebf;--gold:#ddbc72;--line:#455054}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:clamp(17px,2.1vw,25px)/1.45 Georgia,serif}
-.wrap{width:min(90%,1250px);margin:auto}
-.top,.bottom{font:15px/1.35 system-ui,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 0}
-.top{border-bottom:1px solid var(--line);color:var(--dim)}
-.bottom{border-top:1px solid var(--line);margin-top:24px}
-.top nav,.bottom nav{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
-a{color:var(--gold);text-underline-offset:.2em}
-button{border:1px solid var(--line);background:#202a2d;color:var(--ink);padding:10px 15px;font:inherit;cursor:pointer}
-button:disabled{opacity:.45;cursor:default}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.slide{padding:clamp(25px,6vh,72px) 0 12px;min-height: min(69svh,690px)}
-.slide + .slide{border-top:1px solid var(--line)}
-body.enhanced .slide{border-top:0}
-.scene{display:grid;grid-template-columns:1.55fr .85fr;align-items:center;gap:6vw}
-.scene figure{margin:0;justify-self:end;width:min(100%,350px)}
-.scene img{display:block;width:100%;height:auto;max-height:58svh;object-fit:cover;object-position:center 37%;border:1px solid var(--line)}
-figcaption,.eyebrow,.note{font:15px/1.4 system-ui,sans-serif;color:var(--dim)}
-figcaption{margin-top:8px}
-h1,h2{font-weight:400;line-height:1.04;margin:0 0 .45em;text-wrap:balance;overflow-wrap:anywhere}
-h1{font-size:clamp(53px,8.5vw,120px)}
-h2{font-size:clamp(40px,6vw,82px);max-width:16ch}
-.lead{max-width:42ch;margin:0 0 1em;text-wrap:pretty}
-.eyebrow{display:block;color:var(--gold);margin-bottom:20px}
-.rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:6vh 0 4vh}
-.rows div{border-top:1px solid var(--gold);padding-top:10px}
-.rows strong{display:block;font-weight:400;color:var(--gold);margin-bottom:3px}
-.rows p{margin:0}
-code{font:clamp(18px,3.8vw,46px)/1.4 ui-monospace,Menlo,monospace;color:var(--gold);overflow-wrap:anywhere}
-.metrics{display:flex;flex-wrap:wrap;gap:20px 70px;margin:3vh 0}
-.metrics strong{display:block;color:var(--gold);font:400 clamp(58px,10vw,128px)/1 Georgia,serif}
-.metrics p{margin:0}
-.print-only{display:none}
-details{margin-top:24px;max-width:65ch}
-summary{cursor:pointer;color:var(--dim);font:15px/1.4 system-ui,sans-serif}
-details p{font-size:17px;margin:8px 0}
-[hidden]{display:none!important}
-@media(max-width:620px){.scene{grid-template-columns:1fr}.scene figure{justify-self:start;width:170px}.rows{grid-template-columns:1fr;gap:12px;margin:3vh 0}.slide{min-height:0}.top nav{gap:10px}.top .label{display:none}}
-@media print{:root{color-scheme:light;background:white}body{background:white;color:black}.top,.bottom,details,.live-link{display:none!important}.slide,.slide[hidden]{display:block!important;break-after:page;min-height:0}.slide:last-child{break-after:auto}.slide.scene{display:grid!important}.scene figure{width:auto}.scene img{width:auto;height:45vh;max-height:none;object-fit:contain}.print-only{display:block;font:15px system-ui,sans-serif}a,code,.eyebrow,.rows strong,.metrics strong{color:#603f03}figcaption{color:#444}}
-.evidence h2{max-width:23ch;font-size:clamp(38px,5vw,67px)}
-.evidence figure{margin:0 0 20px}
-.evidence img{display:block;width:min(100%,1040px);max-height:39svh;object-fit:contain;object-position:left}
-.evidence .lead{max-width:62ch;font-size:clamp(18px,2vw,24px)}
-.evidence .eyebrow{margin-bottom:14px}
-.versions .rows{margin:3vh 0}
-.versions .rows p{font-size:clamp(18px,1.8vw,23px)}
-.versions h2{max-width:23ch;font-size:clamp(38px,5vw,70px)}
-.versions .lead{max-width:52ch}
-.voice img{object-fit:contain}
-@media print{
-  .evidence img{width:80%;max-height:39vh}
-  .slide{padding-top:24px}
-  .slide .note{color:#444}
-  .slide.scene figure{justify-self:center}
-  .scene img{height:57vh}
-  .slide.scene.voice img{height:42vh}
-  .slide h2{font-size:62px}
-  .slide .rows{margin:36px 0}
-  .slide.evidence h2,.slide.versions h2{font-size:54px}
-  .slide.evidence figure{margin-bottom:14px}
-}
-</style>
+<link rel="stylesheet" href="defense.css">
 </head>
 <body>
 <header class="wrap top">
@@ -82,41 +19,46 @@ details p{font-size:17px;margin:8px 0}
 <main class="wrap" id="slides">
   <section class="slide scene" id="scene" aria-labelledby="scene-title">
     <div>
+      <span class="eyebrow">Лаборатория ксеноархитектур · ИТМО</span>
       <h1 id="scene-title">Соляная машина</h1>
-      <p class="lead">Я иду с Трикки по посыпанной дорожке. Он поджимает лапу, у меня на ботинке белая кайма, а дворник уже записал дорожку как обработанную.</p>
+      <p class="lead">Я говорю Трикки, что туда мы сегодня не пойдём. А ему туда надо, там кустик, его обязательно надо понюхать. Через два шага он поджимает лапу.</p>
       <details><summary>Реплика для выступления</summary><p>Трикки всё равно тянет к своему кусту. Через пару шагов поджимает одну лапу, ставит, поджимает другую. Иногда я его переношу. Я попробовал собрать в браузере дорожку, на которой можно увидеть все эти реакции одновременно.</p></details>
     </div>
-    <figure><img src="trikki.webp" width="720" height="1280" alt="Трикки стоит на снегу в зелёной попоне"><figcaption>Трикки на прогулке</figcaption></figure>
+    <figure><img src="trikki.webp" width="720" height="1280" alt="Трикки стоит на снегу в зелёной попоне"><figcaption>Трикки, мой басенджи</figcaption></figure>
+    <div class="running" aria-hidden="true"><a href="https://2014102a-netizen.github.io/salt-machine/">Соляная машина · Открыть прототип</a><span>Лаборатория ксеноархитектур · ИТМО</span></div>
   </section>
   <section class="slide" id="forms" aria-labelledby="forms-title">
     <span class="eyebrow">I · Символическая машина</span>
     <h2 id="forms-title">Один тротуар, три оптики</h2>
-    <div class="rows">
-      <div><strong>Город</strong><p>Запись об обработке</p></div>
-      <div><strong>Лапка</strong><p>Контакт и поджатие</p></div>
-      <div><strong>Ботинок</strong><p>Белая кайма</p></div>
+    <div class="strip">
+      <figure><img src="plates/city.png" alt="На сером участке видны лишь мелкие точки и след"><strong>Город</strong><p>Участок обработан.</p></figure>
+      <figure><img src="plates/paw.png" alt="Три подушечки краснеют на крупных гранулах"><strong>Лапка</strong><p>Жжёт под пальцами.</p></figure>
+      <figure><img src="plates/boot.png" alt="Протектор подошвы над россыпью соли"><strong>Ботинок</strong><p>Соль забилась в протектор.</p></figure>
     </div>
     <a class="live-link" href="index.html#machine" target="_blank" rel="noopener">Сделать шаг на тротуаре</a>
-    <details><summary>Реплика для выступления</summary><p>Я включаю звук, делаю шаг ботинком, затем запускаю собаку и показываю её следы. В журнале у одного события три описания. По Винеру поджатие даёт обратную связь: оно меняет следующий контакт. По Кассиреру можно читать городской отчёт как символическую форму, которая делает одни события видимыми для службы.</p></details>
+    <details><summary>Реплика для выступления</summary><p>Я включаю звук, делаю шаг ботинком, затем запускаю собаку и показываю её следы. В журнале у одного события три описания. В терминах Винера здесь видна обратная связь, поджатие меняет следующий контакт. С Кассирером я бы задал вопрос, что именно видит город, когда записывает дорожку как обработанную. Где в этой записи поместится лапа Трикки?</p></details>
+    <div class="running" aria-hidden="true"><a href="https://2014102a-netizen.github.io/salt-machine/">Соляная машина · Открыть прототип</a><span>Лаборатория ксеноархитектур · ИТМО</span></div>
   </section>
   <section class="slide" id="language" aria-labelledby="language-title">
     <span class="eyebrow">II · Язык нечеловеческого адресата</span>
-    <h2 id="language-title">Пять битов доходят до дозатора</h2>
-    <p><code>PAW/1|1|hand|11100</code></p>
-    <p class="lead">Три единицы обозначают три поджатые подушечки. В режиме обратной связи такой сигнал удерживает следующую дозу.</p>
+    <h2 id="language-title">Как лапка говорит с дозатором?</h2>
+    <p><code>PAW/1|1|hand|<b>111</b>00</code></p>
+    <p class="lead">Три единицы обозначают три поджатые подушечки. В режиме обратной связи дозатор читает сигнал и пропускает одну посыпку.</p>
     <a class="live-link" href="index.html#experiment" target="_blank" rel="noopener">Запустить опыт по графику</a>
     <details><summary>Реплика для выступления</summary><p>Первые четыре позиции — пальцы, пятая — мякиш. Контроллер видит число единиц и выбирает действие. Фразы о жжении или белой кайме читаем мы. Этот пакет адресован дозатору. До следующего цикла он хранит самый сильный сигнал.</p></details>
+    <div class="running" aria-hidden="true"><a href="https://2014102a-netizen.github.io/salt-machine/">Соляная машина · Открыть прототип</a><span>Лаборатория ксеноархитектур · ИТМО</span></div>
   </section>
   <section class="slide" id="material" aria-labelledby="material-title">
     <span class="eyebrow">III · Материальная модель</span>
     <h2 id="material-title">Что остаётся после гранулы</h2>
-    <div class="rows">
-      <div><strong>Гранула</strong><p>Растворяется, контакт ускоряет переход</p></div>
-      <div><strong>Лужа</strong><p>Растекается, концентрация падает</p></div>
-      <div><strong>Белый след</strong><p>Виден после высыхания</p></div>
+    <div class="strip">
+      <figure><img src="plates/grain.png" alt="Скобки отмечают одну гранулу"><strong>0 секунд</strong><p>Хрустит под подошвой.</p></figure>
+      <figure><img src="plates/puddle.png" alt="В скобках круглая лужа"><strong>20 секунд</strong><p>Вместо хруста слышен всплеск.</p></figure>
+      <figure><img src="plates/stain.png" alt="В скобках видна белая кайма"><strong>30 секунд</strong><p>На тротуаре остался развод.</p></figure>
     </div>
-    <p class="lead">Скобки на поле ведут один образец CaCl₂ через три стадии. Под ботинком хруст сменяется всплеском.</p>
+    <p class="hand">Слежу за одной гранулой CaCl₂. Время здесь модельное.</p>
     <details><summary>Реплика для выступления</summary><p>В той же вкладке нажимаю промотку три раза и на третьем шаге включаю «Ботинок». На поле и в строке состояния виден один и тот же объект. Время и концентрации условны. Схема нужна, чтобы увидеть, как прошлый контакт меняет будущую поверхность.</p></details>
+    <div class="running" aria-hidden="true"><a href="https://2014102a-netizen.github.io/salt-machine/">Соляная машина · Открыть прототип</a><span>Лаборатория ксеноархитектур · ИТМО</span></div>
   </section>
   <section class="slide" id="system" aria-labelledby="system-title">
     <span class="eyebrow">IV · Архитектура нечеловеческой системы</span>
@@ -127,41 +69,56 @@ details p{font-size:17px;margin:8px 0}
     </div>
     <p class="lead">Тот же начальный тротуар и тот же шаг. Сигнал лапки меняет следующую порцию.</p>
     <details><summary>Реплика для выступления</summary><p>В той же вкладке запускаю опыт с обратной связью и сравниваю строки таблицы. В обоих случаях поджимается одинаковое число подушечек, различается только правило посыпки. Локальный контакт меняет всё поле на один цикл. Это проверка правила внутри симуляции.</p></details>
+    <div class="running" aria-hidden="true"><a href="https://2014102a-netizen.github.io/salt-machine/">Соляная машина · Открыть прототип</a><span>Лаборатория ксеноархитектур · ИТМО</span></div>
   </section>
   <section class="slide evidence" id="memory" aria-labelledby="memory-title">
     <span class="eyebrow">Проверка · седьмой проход · раскладка 120426</span>
     <h2 id="memory-title">Кто решил уйти на снег?</h2>
     <figure>
       <img src="route-seven.png" width="2112" height="720" alt="Рыжие отпечатки уходят на снег. Синий пунктир остаётся на тротуаре.">
-      <figcaption>С памятью на снегу 23 позиции из 24, без памяти — 0 из 24.</figcaption>
+      <figcaption>С памятью на снегу 23 позиции из 24.<span>Без памяти все 24 остались на дорожке.</span></figcaption>
     </figure>
-    <p class="lead">Я задал цену шага по снегу. Где свернуть и по какой стороне идти, машина вычислила в ходе прогулки.</p>
+    <p class="lead">В коде у шага по снегу есть цена. В какой точке Трикки свернёт, я увидел только после запуска.</p>
     <a class="live-link" href="index.html#memory" target="_blank" rel="noopener">Сравнить семь проходов</a>
     <details><summary>Реплика для выступления</summary><p>Показываю первый проход, затем седьмой. Для каждого прогона беру одинаковую начальную посыпку и одинаковый разброс движения. Снег стоит 0,35, случайная прибавка к прямому шагу меньше 0,30. Пока у собаки нет памяти, она остаётся на дорожке. Когда знакомые места становятся дороже, обход оказывается выгоднее. Переключаю раскладку, чтобы увидеть другой путь.</p></details>
+    <div class="running" aria-hidden="true"><a href="https://2014102a-netizen.github.io/salt-machine/">Соляная машина · Открыть прототип</a><span>Лаборатория ксеноархитектур · ИТМО</span></div>
   </section>
   <section class="slide versions" id="models" aria-labelledby="models-title">
-    <span class="eyebrow">История проекта · три итерации</span>
-    <h2 id="models-title">Что я оставил машинам</h2>
-    <div class="rows">
-      <div><strong>Claude</strong><p>Из рассказа о прогулке появились три оптики, память о контактах и выбор шага. В прогонах собака стала уходить на снег.</p></div>
-      <div><strong>Codex · 6.2</strong><p>Лапка получила канал к дозатору. Можно повторить один контакт и сравнить две порции посыпки.</p></div>
-      <div><strong>Codex · 6.3 Astra</strong><p>Теперь я могу выключить память и проверить, как изменится маршрут. На поле видны отпечатки и слышен голос Трикки.</p></div>
-    </div>
-    <p class="lead">У каждой версии было своё задание. Дальше браузер сам рассчитывает каждый шаг по написанным правилам.</p>
-    <p class="note">Версии Codex указаны по выбору автора в интерфейсе.</p>
-    <details><summary>Реплика для выступления</summary><p>Я принёс наблюдение, фотографию и запись голоса. В первой версии модель предложила правила движения. Во второй появились пять битов и пауза дозатора. В третьей я попросил вернуть в работу самого Трикки и разобраться, откуда взялся обход. Сравниваю вклад трёх итераций. Для оценки качества моделей понадобилось бы дать им одинаковое задание.</p></details>
+    <span class="eyebrow">Сравнение моделей · три версии одной прогулки</span>
+    <h2 id="models-title">Что я придумал и что добавили модели</h2>
+    <table class="ledger">
+      <thead><tr><th scope="col">С кем я работал</th><th scope="col">Что я попросил</th><th scope="col">Что предложила модель</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Claude</th><td data-label="Мой запрос">Показать, как мы с Трикки идём по одной дорожке.</td><td data-label="Вклад модели">Собака запоминает, где ей было больно. В одном из прогонов я увидел, как она свернула на снег.</td></tr>
+        <tr><th scope="row">Codex · 6.2</th><td data-label="Мой запрос">Дать лапке способ обратиться к городской машине.</td><td data-label="Вклад модели">Пять битов передают состояние лапки. Дозатор может пропустить следующую посыпку.</td></tr>
+        <tr><th scope="row">Codex · 6.3 Astra</th><td data-label="Мой запрос">Разобраться, откуда взялся обход, и дать Трикки голос.</td><td data-label="Вклад модели">Повторить прогулку с памятью и без неё. Включать запись по сигналу лапки.</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Задачи менялись от версии к версии. Версии Codex указаны со слов автора.</p>
+    <details><summary>Реплика для выступления</summary><p>Сравнить модели я придумал уже в процессе работы. Меня зацепило, как предложение одной модели стало вопросом для следующей. В первом скетче я заметил обход, в последнем попросил объяснить, откуда он взялся. Все шаги после запуска считает браузер. Для сравнения качества самих моделей им стоило бы дать одинаковое задание.</p></details>
+    <div class="running" aria-hidden="true"><a href="https://2014102a-netizen.github.io/salt-machine/">Соляная машина · Открыть прототип</a><span>Лаборатория ксеноархитектур · ИТМО</span></div>
   </section>
   <section class="slide scene voice" id="voice" aria-labelledby="voice-title">
     <div>
-      <span class="eyebrow">Авторство · голос и маршрут</span>
-      <h2 id="voice-title">Когда я услышу Трикки?</h2>
-      <p class="lead">Три поджатые подушечки включают запись. Этот момент я придумал сам. А в какой точке собака свернёт на снег, я узнаю только после запуска.</p>
-      <p class="lead">Где здесь заканчивается мой замысел и начинается поведение машины?</p>
+      <span class="eyebrow">Домашняя запись · Трикки</span>
+      <h2 id="voice-title">Откуда у этой лапки голос?</h2>
+      <p class="lead">Я записал, как Трикки поёт у нас в прихожей, и попросил дать ему голос на дорожке.</p>
+      <p class="lead">Когда поджимаются три подушечки, мы слышим эту запись. Вот этот момент я придумал заранее.</p>
       <a class="live-link" href="index.html#machine" target="_blank" rel="noopener">Открыть опыт с голосом</a>
-      <p class="print-only"><a href="https://2014102a-netizen.github.io/salt-machine/">Открыть «Соляную машину»</a></p>
       <details><summary>Реплика для выступления</summary><p>Нажимаю «Показать порог боли». Эту песню я записал дома. Момент включения я специально связал с состоянием лапки. Точный путь через снег получился из взаимодействия памяти, цены шага и среды. Меня интересует, кому принадлежит результат, которого я заранее не представлял.</p></details>
     </div>
-    <figure><img src="trikki-poster.jpg" width="416" height="520" alt="Трикки поёт в прихожей"><figcaption>Кадр из домашней записи «Tricky — музыкальная открытка»</figcaption></figure>
+    <figure><img src="trikki-poster.jpg" width="416" height="520" alt="Трикки поёт в прихожей"><figcaption><a href="https://youtube.com/shorts/kIwqf9mqgmI" target="_blank" rel="noopener">Трикки поёт дома</a></figcaption></figure>
+    <div class="running" aria-hidden="true"><a href="https://2014102a-netizen.github.io/salt-machine/">Соляная машина · Открыть прототип</a><span>Лаборатория ксеноархитектур · ИТМО</span></div>
+  </section>
+  <section class="slide reflection" id="reflection" aria-labelledby="reflection-title">
+    <span class="eyebrow">Моя рефлексия · соавторство</span>
+    <h2 id="reflection-title">А куста в коде вообще нет</h2>
+    <p class="lead">На прогулке я знаю, к какому кусту Трикки меня потянет. А здесь я сам придумал прогулку, запускаю её и жду, куда он свернёт.</p>
+    <p class="lead">Модель предложила запоминать, где было больно. И вот в этом чужом мне способе выбирать дорогу я вдруг узнаю свою собаку. В этом, по-моему, и есть поэзия соавторства.</p>
+    <p class="hand">Есть ли у этой машины своя самость? Или это я мысленно дорисовал куст?</p>
+    <p class="note">К этому вопросу я вернулся после текста Лучаны Паризи <a href="https://spacemorgue.com/alien-subject/" target="_blank" rel="noopener">«„Чужой“ субъект искусственного интеллекта»</a>.</p>
+    <details><summary>Реплика для выступления</summary><p>Я думал, что в конце покажу вам, как я это придумал. А теперь я и сам зритель. У Паризи меня зацепил вопрос о чуждом способе мышления. У меня это чувство чуждости возникло в очень домашней сцене. Я могу открыть код и объяснить каждый поворот, но почему я жду, что эти следы пойдут к знакомому кусту? Вот где для меня особый шарм этого опыта. Где бы вы здесь провели границу авторства?</p></details>
+    <div class="running" aria-hidden="true"><a href="https://2014102a-netizen.github.io/salt-machine/">Соляная машина · Открыть прототип</a><span>Лаборатория ксеноархитектур · ИТМО</span></div>
   </section>
 </main>
 <footer class="wrap bottom" id="controls" hidden>
@@ -176,12 +133,13 @@ const slides=Array.from(document.querySelectorAll('.slide'));
 const previous=document.getElementById('previous');
 const next=document.getElementById('next');
 let index=0;
-function show(newIndex){
+function show(newIndex, updateLink=true){
   index=Math.max(0,Math.min(slides.length-1,newIndex));
   slides.forEach((slide,i)=>{slide.hidden=i!==index});
   previous.disabled=index===0;
   next.disabled=index===slides.length-1;
   document.getElementById('position').textContent=`${index+1} / ${slides.length}`;
+  if(updateLink) history.replaceState(null,'','#'+slides[index].id);
   window.scrollTo(0,0);
 }
 previous.addEventListener('click',()=>show(index-1));
@@ -193,7 +151,12 @@ window.addEventListener('keydown',event=>{
 });
 document.body.classList.add('enhanced');
 document.getElementById('controls').hidden=false;
-show(0);
+function openLinkedSlide(){
+  show(slides.findIndex(slide=>slide.id===location.hash.slice(1)),false);
+}
+window.addEventListener('hashchange',openLinkedSlide);
+
+openLinkedSlide();
 </script>
 </body>
 </html>
