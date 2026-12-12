@@ -29,14 +29,14 @@ h2{font:400 30px/1.1 "Neucha",cursive;margin:0 0 12px}
 .intro figure{margin:0}
 .intro img{display:block;width:100%;height:auto;aspect-ratio:9/14;object-fit:cover;object-position:50% 30%;border:1px solid var(--line)}
 .intro figcaption{font:18px "Neucha",cursive;color:var(--mute);margin-top:8px}
-.fig{position:relative;height:clamp(360px,62vh,640px);border:1px solid var(--line);background:#0c1113}
+.fig{position:relative;height:clamp(300px,49vh,540px);border:1px solid var(--line);background:#0c1113}
 .fig canvas{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:none;cursor:none}
 .ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
 .seg{display:flex;border:1px solid var(--line)}
 button,select{font:15px "Literata",Georgia,serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);min-height:44px;padding:0 14px;cursor:pointer}
 .seg button{border:0;border-right:1px solid var(--line)}.seg button:last-child{border-right:0}
 button[aria-pressed=true]{background:var(--brass);color:#11171A}
-button:focus-visible,select:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+button:focus-visible,select:focus-visible,a:focus-visible,.fig:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
 .stats{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px;font:14px "PT Mono",monospace;color:var(--mute)}
 .stats b{color:var(--ink);font-weight:400}
 .hint{font-size:14px;color:var(--mute);margin-top:8px}
@@ -56,12 +56,32 @@ td.n,th.n{text-align:right;font-family:"PT Mono",monospace}
 ol{padding-left:1.2em;margin:0}ol li{margin:0 0 8px}
 .scroll{overflow-x:auto}
 .foot{font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+a{color:#e2c47d;text-underline-offset:.2em}
+.jump{display:flex;gap:8px 24px;flex-wrap:wrap;margin:20px 0 0;font-size:15px}
+.bench{margin:28px 0 38px;border-top:1px solid var(--brass);padding-top:22px}
+.bench h3{margin:0 0 8px;font:400 25px/1.1 "Neucha",Georgia,serif}
+.bench p{margin:8px 0;font-size:15px}
+.bench .ctrl{margin:10px 0}
+.terminal{padding:10px 12px;border-left:2px solid var(--brass);background:var(--panel);overflow-wrap:anywhere}
+.terminal code{font:14px/1.5 "PT Mono",monospace;color:var(--snow)}
+.sample-steps{display:flex;flex-wrap:wrap;gap:6px 12px;margin:12px 0;padding:0;list-style:none;color:var(--mute);font-size:14px}
+.sample-steps li{margin:0}
+.sample-steps li[aria-current=step]{color:var(--ink);border-bottom:1px solid var(--brass)}
+.trial-table th,.trial-table td{padding-left:0}
+.field-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 18px}
+.field-heading p{margin:0 0 10px}
+.resume{border-color:var(--brass)}
 @media(prefers-reduced-motion:reduce){.fig canvas{cursor:crosshair}}
 </style>
 </head>
 <body>
 <header class="band"><div class="wrap">
   <h1>Соляная машина</h1>
+  <nav class="jump" aria-label="Материалы проекта">
+    <a href="#machine">Открыть машину</a>
+    <a href="#experiment">Сравнить два режима</a>
+    <a href="defense.html">Показ для защиты</a>
+  </nav>
   <div class="intro">
     <div>
       <div class="scene">
@@ -75,7 +95,7 @@ ol{padding-left:1.2em;margin:0}ol li{margin:0 0 8px}
         <ol>
           <li>Нажмите на поле или ведите по нему: вы ставите лапку Трикки на тротуар. Красные подушечки болят, поджатые он больше не ставит.</li>
           <li>Переключите «Город» и «Ботинок»: тот же тротуар глазами городской службы и моих ботинок.</li>
-          <li>Нажмите «Собака идёт сама» и подождите минуту: через несколько проходов Трикки уходит на снег, хотя этому его никто не учил.</li>
+          <li>Запустите собаку, чтобы увидеть, как память о предыдущих контактах меняет маршрут.</li>
           <li>Под полем журнал: на каждый шаг город, лапка и ботинок пишут по фразе, и они не совпадают.</li>
         </ol>
       </section>
@@ -87,8 +107,12 @@ ol{padding-left:1.2em;margin:0}ol li{margin:0 0 8px}
   </div>
 </div></header>
 
-<main class="band" style="padding-top:0"><div class="wrap">
-  <div class="fig" id="stage"></div>
+<main class="band" style="padding-top:0" id="machine"><div class="wrap">
+  <div class="field-heading">
+    <h2>Тротуар</h2>
+    <p class="hint">Латунная метка отмечает образец хлорида кальция.</p>
+  </div>
+  <div class="fig" id="stage" tabindex="0" role="group" aria-label="Поле тротуара. Enter делает шаг в центре."></div>
   <div class="ctrl">
     <div class="seg" role="group" aria-label="Оптика">
       <button id="l-city" data-lens="city" aria-pressed="false">Город</button>
@@ -104,9 +128,53 @@ ol{padding-left:1.2em;margin:0}ol li{margin:0 0 8px}
     <button id="salt">Посыпать</button>
     <button id="wipe">Вытереть лапы</button>
     <button id="reset">Сброс</button>
+    <button id="resume" class="resume" hidden>Продолжить ход времени</button>
   </div>
   <div class="stats" id="stats"></div>
-  <p class="hint">Клавиши: 1 2 3 — оптика, A — собака, S — посыпать, W — вытереть, R — сброс.</p>
+  <p class="hint">1–3 переключают оптику, A запускает собаку, S посыпает, W вытирает лапы, R сбрасывает сцену. Enter на поле делает шаг в центре.</p>
+
+  <section class="bench" id="experiment" aria-labelledby="experiment-title">
+    <h2 id="experiment-title">Кто назначает следующую посыпку</h2>
+    <div class="grid">
+      <div>
+        <h3>Сигнал контроллеру</h3>
+        <label for="control">Правило автоматической посыпки</label>
+        <div class="ctrl"><select id="control">
+          <option value="schedule">По графику</option>
+          <option value="feedback">С учётом сигнала лапки</option>
+        </select></div>
+        <p>Пакет передаёт битовую маску пяти подушечек. Контроллер считает единицы. В режиме обратной связи порог в три поджатые подушечки удерживает следующую автоматическую дозу.</p>
+        <p class="terminal"><code id="packet">PAW/1 · ожидает шага</code></p>
+        <p id="decision" role="status">Следующая посыпка ожидает цикла.</p>
+        <div class="ctrl">
+          <button id="trial-schedule">Опыт по графику</button>
+          <button id="trial-feedback">Опыт с обратной связью</button>
+        </div>
+        <p class="hint">Оба опыта воспроизводят контакт в одной точке и запускают один цикл. Поле замирает на результате.</p>
+        <table class="trial-table">
+          <thead><tr><th scope="col">Режим</th><th scope="col">Поджато</th><th scope="col">Добавлено</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">По графику</th><td id="trial-schedule-pads">—</td><td id="trial-schedule-dose">—</td></tr>
+            <tr><th scope="row">Обратная связь</th><td id="trial-feedback-pads">—</td><td id="trial-feedback-dose">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3>Материальный след</h3>
+        <ol class="sample-steps" aria-label="Стадии образца">
+          <li id="phase-grain">Гранула</li>
+          <li aria-hidden="true">→</li>
+          <li id="phase-puddle">Лужа</li>
+          <li aria-hidden="true">→</li>
+          <li id="phase-stain">Белый след</li>
+        </ol>
+        <p class="terminal" id="sample">Образец готовится.</p>
+        <button id="advance">Промотать 10 секунд</button>
+        <p>При контакте гранула начинает растворяться быстрее. Остаток лужи виден в оптике «Ботинок». Время, концентрация и боль заданы условными величинами.</p>
+        <p class="hint">Промотка ставит ход времени на паузу после десяти модельных секунд.</p>
+      </div>
+    </div>
+  </section>
 
   <div class="grid" style="margin-top:28px">
     <section>
@@ -116,13 +184,13 @@ ol{padding-left:1.2em;margin:0}ol li{margin:0 0 8px}
     <section>
       <h2>Правила машины</h2>
       <ol>
-        <li>Тротуар посыпают по выбранной политике; дворник досыпает каждые 25 секунд.</li>
+        <li>Каждые 25 модельных секунд контроллер рассматривает новую порцию выбранной смеси.</li>
         <li>Гранулы растворяются с разной скоростью и оставляют лужи-кашу; крошка не растворяется.</li>
         <li>Шаг — это контакт пяти подушечек с гранулами и лужами. Боль = острота + химия + тепло.</li>
         <li>Подушечка с болью выше порога поджимается и перестаёт касаться земли. Три поджатых — лапка поднята.</li>
         <li>Гранула может застрять между подушечек и жечь на каждом шаге, пока лапы не вытрут.</li>
         <li>Собака на автопилоте помнит, где было больно, и выбирает шаги с меньшей ожидаемой болью.</li>
-        <li>Физика одна. Оптика меняет только то, как мир нарисован и рассказан.</li>
+        <li>Три оптики показывают одно поле. В режиме «Ботинок» шаг посетителя добавляет отдельный показатель загрязнения подошвы.</li>
       </ol>
       <div class="scroll" style="margin-top:16px"><table>
         <thead><tr><th>Реагент</th><th class="n">Острота</th><th class="n">Химия</th><th class="n">Тепло</th><th class="n">Тает</th></tr></thead>
@@ -131,9 +199,13 @@ ol{padding-left:1.2em;margin:0}ol li{margin:0 0 8px}
     </section>
   </div>
 </div></main>
-<footer class="band foot"><div class="wrap">Учебный прототип для лаборатории «Ксеноархитектура», задание «Символическая машина». Свойства реагентов упрощены до условных коэффициентов и не являются ветеринарной справкой.</div></footer>
+<footer class="band foot"><div class="wrap">
+  Учебный прототип лаборатории «Ксеноархитектура» DH-центра ИТМО.
+  <a href="defense.html">Показ и материал для зина</a> ·
+  <a href="https://github.com/2014102a-netizen/salt-machine/blob/main/PROCESS.md">Документация четырёх заданий</a>
+</div></footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+<script src="vendor/p5.min.js"></script>
 <script>
 {
 const T={
@@ -152,29 +224,42 @@ const PADS=[
   {n:'мякиш',loc:'мякишем',x:0,y:12,r:20}];
 const NUM=['ни на чём','одной','двух','трёх','четырёх'];
 const OUT_ON=2.2,OUT_OFF=.8;
+const TICKS_PER_SECOND=60, SALT_INTERVAL=25*TICKS_PER_SECOND, DOSE=60;
 let W=800,H=480,cnv,lens='paw',policy='cheap',auto=false;
 let grains=[],puddles=[],stains=[],prints=[],specks=[],pads=[],dogPads=[],mem=new Map();
 let dog,stats,lastStep=null,logs=[],dissolved=0,lastSpawn=0;
+let ticks=0,partialTick=0,paused=false,random=Math.random;
+let sample,pendingPacket,lastPacket,lastDecision,packetNumber,control='schedule';
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const pTop=()=>H*.3,pBot=()=>H*.7;
 const $=id=>document.getElementById(id);
 
-function rType(){const w=POL[policy];let r=Math.random(),acc=0;for(const k in w){acc+=w[k];if(r<=acc)return k}return Object.keys(w)[0]}
+function rType(){const w=POL[policy];let r=random(),acc=0;for(const k in w){acc+=w[k];if(r<=acc)return k}return Object.keys(w)[0]}
 function spawn(n,onPath=true){
+  const before=grains.length;
   for(let i=0;i<n&&grains.length<900;i++){
     const t=rType();let y;
-    if(onPath)y=pTop()+Math.random()*(pBot()-pTop());
-    else y=Math.random()<.5?pTop()-Math.random()*H*.12:pBot()+Math.random()*H*.12;
-    grains.push({x:Math.random()*W,y,t,dis:0,a:Math.random()*6.28,r:T[t].r*(.8+Math.random()*.5)});
+    if(onPath)y=pTop()+random()*(pBot()-pTop());
+    else y=random()<.5?pTop()-random()*H*.12:pBot()+random()*H*.12;
+    grains.push({x:random()*W,y,t,dis:0,a:random()*6.28,r:T[t].r*(.8+random()*.5)});
   }
+  return grains.length-before;
 }
 function resetWorld(){
   grains=[];puddles=[];stains=[];prints=[];mem=new Map();logs=[];dissolved=0;
   pads=PADS.map(()=>({pain:0,out:false,stuck:0}));dogPads=PADS.map(()=>({pain:0,out:false,stuck:0}));
   stats={steps:0,stain:0};dog={x:-40,y:H/2,t:0,pass:1};
-  spawn(260);spawn(40,false);lastSpawn=millis();
-  specks=Array.from({length:500},()=>({x:Math.random(),y:Math.random(),s:Math.random()*1.6+.4}));
+  ticks=0;partialTick=0;lastSpawn=0;lastStep=null;
+  pendingPacket=null;lastPacket=null;lastDecision=null;packetNumber=0;
+  spawn(260);spawn(40,false);
+  const grain={x:W*.73,y:H*.57,t:'cacl2',dis:0,a:0,r:T.cacl2.r};
+  grains.push(grain);
+  sample={phase:'grain',object:grain};
+  specks=Array.from({length:500},()=>({x:random(),y:random(),s:random()*1.6+.4}));
   renderLog();
+  renderController();
+  renderSample();
+  hud();
 }
 
 function lifted(ps=pads){return ps.filter(p=>p.out).length>=3}
@@ -192,13 +277,13 @@ function step(x,y,ang,who){
         if(Math.hypot(g.x-px,g.y-py)<P.r+g.r){
           const t=T[g.t],v=(1-g.dis*.7)*(t.sharp*.7+t.chem*.6+t.heat*.6);
           add+=v;by[g.t]=(by[g.t]||0)+v;g.dis=Math.min(.99,g.dis+.15);
-          if(g.t!=='urea'&&Math.random()<.08){pd.stuck++;stuckNew++}
+          if(g.t!=='urea'&&random()<.08){pd.stuck++;stuckNew++}
         }
       }
       for(const q of puddles){if(Math.hypot(q.x-px,q.y-py)<q.r+P.r*.5){const v=q.conc*T[q.t].chem;add+=v*.5;puddle+=v}}
     }
     add+=pd.stuck*.25;
-    if(pd.stuck&&Math.random()<.1)pd.stuck--;
+    if(pd.stuck&&random()<.1)pd.stuck--;
     pd.pain=pd.pain*.8+add;total+=add;
     if(add>hotV){hotV=add;hot=i}
   });
@@ -208,12 +293,102 @@ function step(x,y,ang,who){
   stats.steps++;
   prints.push({x,y,a:ang,pain:total,born:frameCount,who});if(prints.length>160)prints.shift();
   let dom=null,dv=0;for(const k in by)if(by[k]>dv){dv=by[k];dom=k}
-  return {by,dom,total,puddle,stuckNew,newly,hot,who,up,outN:ps.filter(p=>p.out).length};
+  const contact={by,dom,total,puddle,stuckNew,newly,hot,who,up,outN:ps.filter(p=>p.out).length};
+  publishPacket(contact,ps);
+  return contact;
+}
+
+function publishPacket(contact,body){
+  const mask=body.map(p=>p.out?'1':'0').join('');
+  const wire=`PAW/1|${++packetNumber}|${contact.who}|${mask}`;
+  const reading=readPacket(wire);
+  lastPacket={...reading,wire};
+  if(!pendingPacket||reading.outN>=pendingPacket.outN)pendingPacket=lastPacket;
+  renderController();
+}
+
+function readPacket(wire){
+  const [,seq,source,mask]=wire.match(/^PAW\/1\|(\d+)\|(dog|hand)\|([01]{5})$/);
+  return {seq:Number(seq),source,outN:mask.split('1').length-1};
+}
+
+function serviceCycle(){
+  const reading=pendingPacket;
+  const hold=control==='feedback'&&reading?.outN>=3;
+  lastDecision={control,read:reading?.seq ?? null,outN:reading?.outN ?? 0,hold,added:hold?0:spawn(DOSE)};
+  pendingPacket=null;
+  lastSpawn=ticks;
+  renderController();
+  renderSample();
+  return lastDecision;
+}
+
+function renderController(){
+  $('packet').textContent=lastPacket
+    ? `${lastPacket.wire} → ${lastPacket.outN} из 5`
+    : 'PAW/1 · ожидает шага';
+  const decision=lastDecision
+    ? `Цикл ${lastDecision.read===null?'без пакета':`прочитал #${lastDecision.read}`}. ${lastDecision.hold?'Доза удержана.':`Добавлено гранул: ${lastDecision.added}.`}`
+    : 'Следующая посыпка ожидает цикла.';
+  const queue=pendingPacket?` В очереди #${pendingPacket.seq}, поджато ${pendingPacket.outN}.`:'';
+  $('decision').textContent=decision+queue;
+}
+
+function renderSample(){
+  const {phase,object}=sample;
+  const descriptions={
+    grain:`Гранула · растворено ${Math.min(99,Math.floor(object.dis*100))}%`,
+    puddle:`Лужа · концентрация ${Math.ceil(object.conc*100)}% от начальной`,
+    stain:'Белый след · виден в оптике «Ботинок»'
+  };
+  for(const name of Object.keys(descriptions)){
+    const node=$('phase-'+name);
+    if(name===phase)node.setAttribute('aria-current','step');
+    else node.removeAttribute('aria-current');
+  }
+  if($('sample').textContent!==descriptions[phase])$('sample').textContent=descriptions[phase];
+}
+
+function setPaused(value){
+  paused=value;
+  $('resume').hidden=!value;
+}
+
+function resetInteractive(){
+  random=Math.random;
+  setPaused(false);
+  resetWorld();
+}
+
+function runTrial(mode){
+  $('control').value=control=mode;
+  $('policy').value=policy='cheap';
+  if(auto)toggleAuto();
+  setLens('paw');
+  setPaused(true);
+  let seed=120426;
+  random=()=>{
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    return seed/4294967296;
+  };
+  resetWorld();
+  const x=W*.45,y=H*.55;
+  grains=grains.filter(grain=>grain===sample.object||Math.hypot(grain.x-x,grain.y-y)>65);
+  for(const pad of PADS.slice(0,3)){
+    for(const offset of [-2,0,2]){
+      grains.push({x:x+pad.x+offset,y:y+pad.y,t:'cacl2',dis:0,a:0,r:T.cacl2.r});
+    }
+  }
+  handStep(x,y);
+  const result=serviceCycle();
+  $('trial-'+mode+'-pads').textContent=result.outN;
+  $('trial-'+mode+'-dose').textContent=result.added;
+  hud();
 }
 
 function cityV(e){
   if(e.who==='dog'&&e.total>1.2&&Math.random()<.6)return pick(['Прохожий с собакой. Нарушений нет.','Собака хромает. Причина не установлена.','Животное сошло с тротуара на газон.']);
-  if(e.dom)return pick([`Участок обработан: ${T[e.dom].name}, ${120+Math.floor(Math.random()*13)*10} г/м².`,'Гололёд устранён. Риск падений снижен.','Расход реагента в пределах нормы.','Покрытие безопасно для пешеходов.']);
+  if(e.dom)return pick([`Участок обработан. На покрытии — ${T[e.dom].name}.`,'Обработка участка отмечена.','Покрытие принято после посыпки.']);
   return pick(['Участок требует обработки.','Наледь не выявлена.','Снег на газоне. Вывоз по графику.']);
 }
 const PAW={nacl:['колется между пальцами.','острое под {p}.','камень, который тает.'],cacl2:['жжёт под {p}.','горячо в мокром.','под {p} печёт, хотя кругом снег.'],mgcl2:['щиплет, но терпимо.','липко под {p}.'],grit:['камешек под {p}.','твёрдое, острое, не тает.'],urea:['почти ничего.','чуть липнет.']};
@@ -255,7 +430,7 @@ function dogTick(){
     const cx=Math.floor(nx/24),cy=Math.floor(ny/24);let m=0;
     for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)m=Math.max(m,(mem.get(cx+i+','+(cy+j))||0)*(i||j?.6:1));
     const off=(ny<pTop()||ny>pBot())?.35:0;
-    const sc=m+off+Math.abs(dy)*.002+Math.random()*.3;
+    const sc=m+off+Math.abs(dy)*.002+random()*.3;
     if(sc<bs){bs=sc;best=ny}
   }
   dog.x=nx;dog.y=best;
@@ -267,17 +442,36 @@ function dogTick(){
 }
 
 function world(){
-  if(millis()-lastSpawn>25000){spawn(60);lastSpawn=millis()}
+  ticks++;
+  if(ticks-lastSpawn>=SALT_INTERVAL)serviceCycle();
   for(let i=grains.length-1;i>=0;i--){
     const g=grains[i],t=T[g.t];if(!t.rate)continue;
     g.dis+=t.rate;
-    if(g.dis>=1){grains.splice(i,1);dissolved++;puddles.push({x:g.x,y:g.y,r:4,conc:1,t:g.t})}
+    if(g.dis>=1){
+      grains.splice(i,1);dissolved++;
+      const puddle={x:g.x,y:g.y,r:4,conc:1,t:g.t};
+      puddles.push(puddle);
+      if(sample.object===g)sample={phase:'puddle',object:puddle};
+    }
   }
   for(let i=puddles.length-1;i>=0;i--){
     const q=puddles[i];q.r+=(22-q.r)*.02;q.conc-=.0012;
-    if(q.conc<=0){puddles.splice(i,1);stains.push({x:q.x,y:q.y,r:q.r});if(stains.length>400)stains.shift()}
+    if(q.conc<=0){
+      puddles.splice(i,1);
+      const stain={x:q.x,y:q.y,r:q.r};
+      stains.push(stain);
+      if(sample.object===q)sample={phase:'stain',object:stain};
+      if(stains.length>400)stains.splice(stains[0]===sample.object?1:0,1);
+    }
   }
   for(const p of pads.concat(dogPads)){p.pain*=.997;if(p.out&&p.pain<OUT_OFF)p.out=false}
+}
+
+function advanceTicks(count){
+  for(let i=0;i<count;i++){
+    world();
+    dogTick();
+  }
 }
 
 function painCol(v){const k=Math.min(1,v/OUT_ON);return lerpColor(color(58,69,75),color(208,69,58),k)}
@@ -314,6 +508,7 @@ function drawBoot(x,y){
 window.setup=function(){
   const st=$('stage');W=st.clientWidth;H=st.clientHeight;
   cnv=createCanvas(W,H);cnv.parent(st);pixelDensity(Math.min(2,displayDensity()));
+  cnv.elt.setAttribute('aria-hidden','true');
   resetWorld();
   $('types').textContent='';
   for(const k in T){const t=T[k],tr=document.createElement('tr');
@@ -324,10 +519,23 @@ window.windowResized=function(){
   const st=$('stage'),nw=st.clientWidth,nh=st.clientHeight;if(!nw||!nh)return;
   const sx=nw/W,sy=nh/H;
   for(const arr of [grains,puddles,stains,prints])for(const o of arr){o.x*=sx;o.y*=sy}
+  if(lastStep){lastStep.x*=sx;lastStep.y*=sy}
+  const scaledMemory=new Map();
+  for(const [cell,value] of mem){
+    const [x,y]=cell.split(',').map(Number);
+    const scaled=`${Math.floor((x+.5)*sx)},${Math.floor((y+.5)*sy)}`;
+    scaledMemory.set(scaled,Math.max(value,scaledMemory.get(scaled)||0));
+  }
+  mem=scaledMemory;
   dog.x*=sx;dog.y*=sy;W=nw;H=nh;resizeCanvas(W,H);
 };
 window.draw=function(){
-  world();dogTick();
+  if(!paused){
+    partialTick+=Math.min(deltaTime,250)*TICKS_PER_SECOND/1000;
+    const count=Math.floor(partialTick);
+    advanceTicks(count);
+    partialTick-=count;
+  }
   const pt=pTop(),pb=pBot();
   if(lens==='city'){background(232,236,239);noStroke();fill(141,150,155);rect(0,pt,W,pb-pt)}
   else if(lens==='paw'){background(17,23,26);noStroke();fill(26,34,38);rect(0,pt,W,pb-pt);fill(230,226,216,22);for(const s of specks)if(s.y*H<pt||s.y*H>pb)circle(s.x*W,s.y*H,s.s)}
@@ -355,43 +563,66 @@ window.draw=function(){
     else if(lens==='paw')drawGrain(g,1.8);
     else{noStroke();fill(240,240,236,160*(1-g.dis));circle(g.x,g.y,2.2)}
   }
+  const {x,y,r}=sample.object;
+  noFill();stroke(lens==='city'?color(110,72,27):color(214,176,87));strokeWeight(1.5);
+  circle(x,y,Math.max(26,r*2+8));
   if(auto)drawPaw(dog.x,dog.y,Math.PI/2,lens==='paw'?.8:.5,false,dogPads);
   // курсор-тело
   const inside=mouseX>=0&&mouseX<=W&&mouseY>=0&&mouseY<=H;
-  if(inside){
-    if(lens==='paw')drawPaw(mouseX,mouseY,0,1,true,pads);
-    else if(lens==='boot')drawBoot(mouseX,mouseY);
-    else{noFill();stroke(17,23,26);strokeWeight(1);circle(mouseX,mouseY,26);line(mouseX-18,mouseY,mouseX+18,mouseY);line(mouseX,mouseY-18,mouseX,mouseY+18)}
+  const cursor=inside?{x:mouseX,y:mouseY}:lastStep;
+  if(cursor){
+    if(lens==='paw')drawPaw(cursor.x,cursor.y,0,1,true,pads);
+    else if(lens==='boot')drawBoot(cursor.x,cursor.y);
+    else{noFill();stroke(17,23,26);strokeWeight(1);circle(cursor.x,cursor.y,26);line(cursor.x-18,cursor.y,cursor.x+18,cursor.y);line(cursor.x,cursor.y-18,cursor.x,cursor.y+18)}
   }
-  if(frameCount%10===0)hud();
+  if(frameCount%10===0&&!paused){hud();renderSample()}
 };
 function hud(){
   const pain=pads.reduce((s,p)=>s+p.pain,0),out=pads.filter(p=>p.out).length,stuck=pads.reduce((s,p)=>s+p.stuck,0);
-  const items=[['шагов',stats.steps],['боль лапки',pain.toFixed(1)],['поджато',out+' из 5'],['застряло',stuck],['лежит гранул',grains.length],['растворилось',dissolved],['разводы',Math.round(stats.stain)+'%']];
+  const items=[['время',Math.floor(ticks/TICKS_PER_SECOND)+' с'],['шагов',stats.steps],['боль лапки',pain.toFixed(1)],['поджато',out+' из 5'],['застряло',stuck],['лежит гранул',grains.length],['растворилось',dissolved],['разводы',Math.round(stats.stain)+'%']];
   if(auto)items.push(['проход собаки',dog.pass],['боль собаки',dogPads.reduce((s,p)=>s+p.pain,0).toFixed(1)]);
   const el=$('stats');el.textContent='';
   for(const [k,v] of items){const s=document.createElement('span');s.append(k+': ');const b=document.createElement('b');b.textContent=String(v);s.append(b);el.append(s)}
 }
 function inside(){return mouseX>=0&&mouseX<=W&&mouseY>=0&&mouseY<=H}
-function handStep(){const e=step(mouseX,mouseY,0,'hand');lastStep={x:mouseX,y:mouseY};logEv(e)}
-window.mousePressed=function(){if(inside()){handStep();return false}};
-window.mouseDragged=function(){if(inside()){if(!lastStep||dist(mouseX,mouseY,lastStep.x,lastStep.y)>40)handStep();return false}};
+function handStep(x=mouseX,y=mouseY){const e=step(x,y,0,'hand');lastStep={x,y};logEv(e);hud();renderSample()}
+window.mousePressed=function(event){if(event.target===cnv?.elt&&inside()){handStep();return false}};
+window.mouseDragged=function(event){if(event.target===cnv?.elt&&inside()){if(!lastStep||dist(mouseX,mouseY,lastStep.x,lastStep.y)>40)handStep();return false}};
 
 function setLens(l){lens=l;document.querySelectorAll('[data-lens]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lens===l)))}
-function toggleAuto(){auto=!auto;$('auto').setAttribute('aria-pressed',String(auto));if(auto){dog.x=-40;dog.y=H/2}}
-function wipe(){pads.concat(dogPads).forEach(p=>{p.stuck=0;p.pain*=.3;p.out=false});logs.unshift({c:'Жалоб не поступало.',p:'тёплая тряпка. отпустило.',b:'ботинки оставлены у двери.',w:'hand'});renderLog()}
+function toggleAuto(){auto=!auto;$('auto').setAttribute('aria-pressed',String(auto));if(auto){dog.x=-40;dog.y=H/2}hud()}
+function addSalt(){spawn(80);hud()}
+function wipe(){
+  pads.concat(dogPads).forEach(p=>{p.stuck=0;p.pain*=.3;p.out=false});
+  logs.unshift({c:'Запись о посыпке без изменений.',p:'тёплая тряпка. отпустило.',b:'ботинки оставлены у двери.',w:'hand'});
+  logs=logs.slice(0,7);renderLog();hud();
+}
 document.querySelectorAll('[data-lens]').forEach(b=>b.addEventListener('click',()=>setLens(b.dataset.lens)));
 $('policy').addEventListener('change',e=>{policy=e.target.value});
+$('control').addEventListener('change',e=>{control=e.target.value});
 $('auto').addEventListener('click',toggleAuto);
-$('salt').addEventListener('click',()=>spawn(80));
+$('salt').addEventListener('click',addSalt);
 $('wipe').addEventListener('click',wipe);
-$('reset').addEventListener('click',resetWorld);
-window.__state=()=>({lens,auto,policy,W,H,pTop:pTop(),pBot:pBot(),dog:{...dog},pads:pads.map(p=>({...p})),dogPads:dogPads.map(p=>({...p})),grains:grains.length,puddles:puddles.length,stains:stains.length,dissolved,stats:{...stats},dogPrints:prints.filter(p=>p.who==='dog').map(p=>({x:Math.round(p.x),y:Math.round(p.y),pain:+p.pain.toFixed(2)}))});
+$('reset').addEventListener('click',resetInteractive);
+$('resume').addEventListener('click',()=>{random=Math.random;setPaused(false)});
+$('trial-schedule').addEventListener('click',()=>runTrial('schedule'));
+$('trial-feedback').addEventListener('click',()=>runTrial('feedback'));
+$('advance').addEventListener('click',()=>{
+  setPaused(true);
+  advanceTicks(10*TICKS_PER_SECOND);
+  hud();
+  renderSample();
+});
+$('stage').addEventListener('keydown',event=>{
+  if(event.key==='Enter'||event.key===' '){event.preventDefault();handStep(W/2,H/2)}
+});
+window.__state=()=>({lens,auto,policy,control,ticks,paused,W,H,pTop:pTop(),pBot:pBot(),dog:{...dog},pads:pads.map(p=>({...p})),dogPads:dogPads.map(p=>({...p})),grains:grains.length,puddles:puddles.length,stains:stains.length,dissolved,stats:{...stats},sample:sample?.phase,packet:lastPacket,decision:lastDecision,dogPrints:prints.filter(p=>p.who==='dog').map(p=>({x:Math.round(p.x),y:Math.round(p.y),pain:+p.pain.toFixed(2)}))});
 window.keyPressed=function(){
+  if(!sample||document.activeElement?.matches('button,select,a'))return;
   const k=(key||'').toLowerCase();
   if(k==='1')setLens('city');else if(k==='2')setLens('paw');else if(k==='3')setLens('boot');
-  else if(k==='a'||k==='ф')toggleAuto();else if(k==='s'||k==='ы')spawn(80);
-  else if(k==='w'||k==='ц')wipe();else if(k==='r'||k==='к')resetWorld();
+  else if(k==='a'||k==='ф')toggleAuto();else if(k==='s'||k==='ы')addSalt();
+  else if(k==='w'||k==='ц')wipe();else if(k==='r'||k==='к')resetInteractive();
 };
 }
 </script>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Соляная машина — показ для защиты</title>
+<style>
+:root{color-scheme:dark;--bg:#11171a;--ink:#eeece3;--dim:#b3bebf;--gold:#ddbc72;--line:#455054}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:clamp(17px,2.1vw,25px)/1.45 Georgia,serif}
+.wrap{width:min(90%,1250px);margin:auto}
+.top,.bottom{font:15px/1.35 system-ui,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 0}
+.top{border-bottom:1px solid var(--line);color:var(--dim)}
+.bottom{border-top:1px solid var(--line);margin-top:24px}
+.top nav,.bottom nav{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+a{color:var(--gold);text-underline-offset:.2em}
+button{border:1px solid var(--line);background:#202a2d;color:var(--ink);padding:10px 15px;font:inherit;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.slide{padding:clamp(25px,6vh,72px) 0 12px;min-height: min(69svh,690px)}
+.slide + .slide{border-top:1px solid var(--line)}
+body.enhanced .slide{border-top:0}
+.scene{display:grid;grid-template-columns:1.55fr .85fr;align-items:center;gap:6vw}
+.scene figure{margin:0;justify-self:end;width:min(100%,350px)}
+.scene img{display:block;width:100%;height:auto;max-height:58svh;object-fit:cover;object-position:center 37%;border:1px solid var(--line)}
+figcaption,.eyebrow,.note{font:15px/1.4 system-ui,sans-serif;color:var(--dim)}
+figcaption{margin-top:8px}
+h1,h2{font-weight:400;line-height:1.04;margin:0 0 .45em;text-wrap:balance;overflow-wrap:anywhere}
+h1{font-size:clamp(53px,8.5vw,120px)}
+h2{font-size:clamp(40px,6vw,82px);max-width:16ch}
+.lead{max-width:42ch;margin:0 0 1em;text-wrap:pretty}
+.eyebrow{display:block;color:var(--gold);margin-bottom:20px}
+.rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:6vh 0 4vh}
+.rows div{border-top:1px solid var(--gold);padding-top:10px}
+.rows strong{display:block;font-weight:400;color:var(--gold);margin-bottom:3px}
+.rows p{margin:0}
+code{font:clamp(18px,3.8vw,46px)/1.4 ui-monospace,Menlo,monospace;color:var(--gold);overflow-wrap:anywhere}
+.metrics{display:flex;flex-wrap:wrap;gap:20px 70px;margin:3vh 0}
+.metrics strong{display:block;color:var(--gold);font:400 clamp(58px,10vw,128px)/1 Georgia,serif}
+.metrics p{margin:0}
+.print-only{display:none}
+details{margin-top:24px;max-width:65ch}
+summary{cursor:pointer;color:var(--dim);font:15px/1.4 system-ui,sans-serif}
+details p{font-size:17px;margin:8px 0}
+[hidden]{display:none!important}
+@media(max-width:620px){.scene{grid-template-columns:1fr}.scene figure{justify-self:start;width:170px}.rows{grid-template-columns:1fr;gap:12px;margin:3vh 0}.slide{min-height:0}.top nav{gap:10px}.top .label{display:none}}
+@media print{:root{color-scheme:light;background:white}body{background:white;color:black}.top,.bottom,details,.live-link{display:none!important}.slide,.slide[hidden]{display:block!important;break-after:page;min-height:0}.slide:last-child{break-after:auto}.slide.scene{display:grid!important}.scene figure{width:auto}.scene img{width:auto;height:45vh;max-height:none;object-fit:contain}.print-only{display:block;font:15px system-ui,sans-serif}a,code,.eyebrow,.rows strong,.metrics strong{color:#603f03}figcaption{color:#444}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <span class="label">Лаборатория ксеноархитектур · DH-центр ИТМО</span>
+  <nav aria-label="Материалы защиты">
+    <a href="index.html#machine" target="_blank" rel="noopener">Живой прототип</a>
+    <a href="https://github.com/2014102a-netizen/salt-machine/blob/main/PROCESS.md" target="_blank" rel="noopener">Ход работы</a>
+    <a href="https://github.com/2014102a-netizen/salt-machine/blob/main/ZINE.md" target="_blank" rel="noopener">Текст для зина</a>
+    <a href="defense.pdf">PDF</a>
+  </nav>
+</header>
+<main class="wrap" id="slides">
+  <section class="slide scene" id="scene" aria-labelledby="scene-title">
+    <div>
+      <h1 id="scene-title">Соляная машина</h1>
+      <p class="lead">Я иду с Трикки по посыпанной дорожке. Он поджимает лапу, у меня на ботинке белая кайма, а дворник уже записал дорожку как обработанную.</p>
+      <details><summary>Реплика для выступления</summary><p>Трикки всё равно тянет к своему кусту. Через пару шагов поджимает одну лапу, ставит, поджимает другую. Иногда я его переношу. Я попробовал собрать в браузере дорожку, на которой можно увидеть все эти реакции одновременно.</p></details>
+    </div>
+    <figure><img src="trikki.webp" width="720" height="1280" alt="Трикки стоит на снегу в зелёной попоне"><figcaption>Трикки на прогулке</figcaption></figure>
+  </section>
+  <section class="slide" id="forms" aria-labelledby="forms-title">
+    <span class="eyebrow">I · Символическая машина</span>
+    <h2 id="forms-title">Один тротуар, три оптики</h2>
+    <div class="rows">
+      <div><strong>Город</strong><p>Запись об обработке</p></div>
+      <div><strong>Лапка</strong><p>Контакт и поджатие</p></div>
+      <div><strong>Ботинок</strong><p>Белая кайма</p></div>
+    </div>
+    <a class="live-link" href="index.html#machine" target="_blank" rel="noopener">Сделать шаг на тротуаре</a>
+    <details><summary>Реплика для выступления</summary><p>Я делаю один шаг, переключаю три представления и читаю три строки журнала. По Винеру поджатие даёт обратную связь: оно меняет следующий контакт. По Кассиреру можно читать городской отчёт как символическую форму, которая делает одни события видимыми для службы.</p></details>
+  </section>
+  <section class="slide" id="language" aria-labelledby="language-title">
+    <span class="eyebrow">II · Язык нечеловеческого адресата</span>
+    <h2 id="language-title">Пять битов доходят до дозатора</h2>
+    <p><code>PAW/1|1|hand|11100</code></p>
+    <p class="lead">Три единицы обозначают три поджатые подушечки. В режиме обратной связи такой сигнал удерживает следующую дозу.</p>
+    <a class="live-link" href="index.html#experiment" target="_blank" rel="noopener">Запустить опыт по графику</a>
+    <details><summary>Реплика для выступления</summary><p>Первые четыре позиции — пальцы, пятая — мякиш. Контроллер видит число единиц и выбирает действие. Фразы о жжении или белой кайме читаем мы. Этот пакет адресован дозатору. До следующего цикла он хранит самый сильный сигнал.</p></details>
+  </section>
+  <section class="slide" id="material" aria-labelledby="material-title">
+    <span class="eyebrow">III · Материальная модель</span>
+    <h2 id="material-title">Что остаётся после гранулы</h2>
+    <div class="rows">
+      <div><strong>Гранула</strong><p>Растворяется, контакт ускоряет переход</p></div>
+      <div><strong>Лужа</strong><p>Растекается, концентрация падает</p></div>
+      <div><strong>Белый след</strong><p>Виден после высыхания</p></div>
+    </div>
+    <p class="lead">Латунная метка ведёт через все три стадии один образец CaCl₂.</p>
+    <details><summary>Реплика для выступления</summary><p>В той же вкладке нажимаю промотку три раза и на третьем шаге включаю «Ботинок». На поле и в строке состояния виден один и тот же объект. Время и концентрации условны. Схема нужна, чтобы увидеть, как прошлый контакт меняет будущую поверхность.</p></details>
+  </section>
+  <section class="slide" id="system" aria-labelledby="system-title">
+    <span class="eyebrow">IV · Архитектура нечеловеческой системы</span>
+    <h2 id="system-title">Один контакт, два исхода</h2>
+    <div class="metrics" aria-label="Гранул добавлено за цикл">
+      <p><strong>60</strong>гранул по графику</p>
+      <p><strong>0</strong>гранул с обратной связью</p>
+    </div>
+    <p class="lead">Тот же начальный тротуар и тот же шаг. Сигнал лапки меняет следующую порцию.</p>
+    <details><summary>Реплика для выступления</summary><p>В той же вкладке запускаю опыт с обратной связью и сравниваю строки таблицы. В обоих случаях поджимается одинаковое число подушечек, различается только правило посыпки. Локальный контакт меняет всё поле на один цикл. Это проверка правила внутри симуляции.</p></details>
+  </section>
+  <section class="slide" id="models" aria-labelledby="models-title">
+    <span class="eyebrow">Работа с генеративными моделями</span>
+    <h2 id="models-title">От прогулки до работающих правил</h2>
+    <div class="rows">
+      <div><strong>Исходная сцена</strong><p>Прогулка с Трикки и три взгляда на один отрезок</p></div>
+      <div><strong>Генерация</strong><p>Claude собрал первую модель, Codex связал её с протоколом и подготовил финальный показ</p></div>
+      <div><strong>Проверка</strong><p>Одинаковый вход, наблюдаемые стадии, сравнение двух решений</p></div>
+    </div>
+    <p class="lead">Кому ещё пришлось бы дать голос, если бы выход машины стал городским решением?</p>
+    <p class="print-only"><a href="https://2014102a-netizen.github.io/salt-machine/">Интерактивная «Соляная машина»</a></p>
+    <details><summary>Реплика для выступления</summary><p>Модель предложила код, тексты и правила. На запуске стало видно, какие состояния нужно развести и как показать результат. Сейчас модельные часы, контакт, маршрут и дозатор работают локально в браузере. В зине я оставляю сцену, устройство опыта и вопрос о том, чьё состояние способно менять среду.</p></details>
+  </section>
+</main>
+<footer class="wrap bottom" id="controls" hidden>
+  <span id="position" role="status"></span>
+  <nav aria-label="Переключение слайдов">
+    <button id="previous">← Назад</button>
+    <button id="next">Дальше →</button>
+  </nav>
+</footer>
+<script>
+const slides=Array.from(document.querySelectorAll('.slide'));
+const previous=document.getElementById('previous');
+const next=document.getElementById('next');
+let index=0;
+function show(newIndex){
+  index=Math.max(0,Math.min(slides.length-1,newIndex));
+  slides.forEach((slide,i)=>{slide.hidden=i!==index});
+  previous.disabled=index===0;
+  next.disabled=index===slides.length-1;
+  document.getElementById('position').textContent=`${index+1} / ${slides.length}`;
+  window.scrollTo(0,0);
+}
+previous.addEventListener('click',()=>show(index-1));
+next.addEventListener('click',()=>show(index+1));
+window.addEventListener('keydown',event=>{
+  if(event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey)return;
+  if(event.key==='ArrowRight')show(index+1);
+  else if(event.key==='ArrowLeft')show(index-1);
+});
+document.body.classList.add('enhanced');
+document.getElementById('controls').hidden=false;
+show(0);
+</script>
+</body>
+</html>
